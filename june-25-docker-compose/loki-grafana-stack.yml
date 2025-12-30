@@ -1,0 +1,121 @@
+services:
+  frontend:
+    image: kushalsubedi/node-frontend:${FE_VERSION:-v0.0.2}
+    container_name: frontend_container
+    ports:
+      - "${FRONTEND_PORT:-8000}:80"
+    networks:
+      - fellow_bridge
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost/" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: always
+    mem_limit: 215m
+    cpus: 0.5
+    user: "1000:1000"
+
+  users_be:
+    image: kushalsubedi/node-be:${USER_BE_VERSION:-v0.0.2}
+    container_name: user_be_container
+    ports:
+      - "${USERS_PORT:-3000}:3000"
+    networks:
+      - fellow_bridge
+    depends_on:
+      - db
+    healthcheck:
+      test: [ "CMD", "curl", "-fi", "http://localhost:3000/api/users/" ]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    restart: always
+    mem_limit: 512m
+    cpus: 1
+
+  blogs_be:
+    image: kushalsubedi/node-be2:${BLOG_BE_VERSION:-v0.0.2}
+    container_name: blogs_be_container
+    ports:
+      - "3001:3001"
+    networks:
+      - fellow_bridge
+    depends_on:
+      - db
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:3001/api/blogs/" ]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    restart: on-failure
+    mem_limit: 512m
+    cpus: 1
+
+  db:
+    image: postgres:16
+    container_name: postgres_db
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    networks:
+      - fellow_bridge
+    env_file:
+      - ./.db_env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  ## Monitoring Stacks
+  loki:
+    image: grafana/loki:2.9.4
+    container_name: loki
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "33100:3100"
+    volumes:
+      - ./loki-config.yaml:/etc/loki/local-config.yaml
+    networks:
+      - monitor_net
+
+  promtail:
+    image: grafana/promtail:2.9.4
+    container_name: promtail
+    command: -config.file=/etc/promtail/config.yaml
+    volumes:
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./promtail-config.yaml:/etc/promtail/config.yaml
+    networks:
+      - monitor_net
+    depends_on:
+      - loki
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: grafana
+    ports:
+      - "33003:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks:
+      - monitor_net
+    depends_on:
+      - loki
+
+networks:
+  fellow_bridge:
+    driver: bridge
+  monitor_net:
+    driver: bridge
+
+volumes:
+  db_data:
+  grafana_data:
+
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
