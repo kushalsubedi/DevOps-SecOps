@@ -1,0 +1,193 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue
+}
+
+\title{Docker Swarm Overview}
+\author{}
+\date{}
+
+\lstset{
+  backgroundcolor=\color{gray!10},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible
+}
+\lstdefinelanguage{yaml}{
+  morekeywords={true,false,null,y,n},
+  sensitive=false,
+  morecomment=[l]{\#},
+  morestring=[b]",
+  morestring=[b]',
+}
+
+\begin{document}
+
+\maketitle
+
+\section*{Docker Swarm}
+Docker Swarm is a clustering and orchestration tool for Docker containers. It allows you to manage a cluster of Docker nodes as a single virtual system. It provides features like load balancing, service discovery, and scaling of applications across multiple nodes. It is built into Docker Engine and can be used to deploy and manage applications in a distributed environment.
+
+\section*{Architecture of Docker Swarm}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{./materials/swarm.png}
+\end{center}
+
+\section*{Starting a Swarm Cluster}
+\textbf{Initialize a Swarm Cluster} using the following command:
+\begin{lstlisting}[language=bash]
+docker swarm init --advertise-addr 192.168.18.58
+\end{lstlisting}
+\texttt{--advertise-addr} specifies the IP address that other nodes will use to connect to the manager node.
+
+\subsection*{Manager and Worker Nodes}
+\begin{itemize}
+  \item \textbf{Manager Node}: Manages the Swarm cluster, schedules tasks, manages services.
+  \item \textbf{Worker Node}: Runs the tasks assigned by the manager.
+\end{itemize}
+
+Join a worker node:
+\begin{lstlisting}[language=bash]
+docker swarm join --token <token> 192.168.18.58:2377
+\end{lstlisting}
+
+Leave a Swarm cluster:
+\begin{lstlisting}[language=bash]
+docker swarm leave            # On worker
+docker swarm leave --force    # On manager
+\end{lstlisting}
+
+List nodes in the cluster:
+\begin{lstlisting}[language=bash]
+docker node ls
+\end{lstlisting}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{./materials/list-nodes.png}
+\end{center}
+
+\subsection*{Node Labels}
+Add label:
+\begin{lstlisting}[language=bash]
+docker node update --label-add role=worker <node-id>
+docker node update --label-add role=manager <node-id>
+\end{lstlisting}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{./materials/label.png}
+\end{center}
+
+Remove label:
+\begin{lstlisting}[language=bash]
+docker node update --label-rm role <node-id>
+\end{lstlisting}
+
+\subsection*{Deploy Services}
+Using stack:
+\begin{lstlisting}[language=bash]
+docker stack deploy -c docker-compose.yaml mystack
+\end{lstlisting}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{./materials/stack-deploy.png}
+\end{center}
+
+Using direct service command:
+\begin{lstlisting}[language=bash]
+docker service create --name myservice --replicas 3 -p 80:80 nginx
+\end{lstlisting}
+
+List services:
+\begin{lstlisting}[language=bash]
+docker service ls
+\end{lstlisting}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{./materials/service.png}
+\end{center}
+
+On a worker node:
+\begin{lstlisting}[language=bash]
+docker ps
+\end{lstlisting}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{./materials/worker-node.png}
+\end{center}
+
+Access services using:
+\begin{verbatim}
+http://<manager-node-ip>:<port>
+\end{verbatim}
+
+\section*{Docker Stack and Compose}
+Docker Stack lets you deploy multi-container apps using a `docker-compose.yaml`.
+
+\subsection*{Sample Compose File}
+\begin{lstlisting}[language=yaml]
+services:
+  frontend:
+    image: kushalsubedi/node-frontend:v0.0.2
+    ports:
+      - "8090:80"
+    networks:
+      - my_overlay
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      mode: replicated
+      replicas: 2
+      resources:
+        limits:
+          memory: 215M
+          cpus: '0.5'
+      placement:
+        constraints:
+          - node.labels.type != manager
+      restart_policy:
+        condition: on-failure
+
+networks:
+  my_overlay:
+    external: true
+\end{lstlisting}
+
+\subsection*{Deploy Section Breakdown}
+\begin{itemize}
+  \item \textbf{mode: replicated} - Multiple instances across the cluster.
+  \item \textbf{replicas: 2} - Two instances of the service.
+  \item \textbf{resources} - Resource limits for containers.
+  \item \textbf{placement} - Avoids deploying on manager nodes.
+  \item \textbf{restart\_policy} - Restart on failure.
+\end{itemize}
+
+\section*{Service Discovery}
+Services can reach each other using names:
+\begin{verbatim}
+http://myservice:<port>
+\end{verbatim}
+
+\section*{Scaling Services}
+Scale your service:
+\begin{lstlisting}[language=bash]
+docker service scale mystack_frontend=5
+\end{lstlisting}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{./materials/scaling.png}
+\end{center}
+
+\section*{Accessing Deployed Application}
+You can access the app via:
+\begin{verbatim}
+http://<manager-node-ip>:<exposed-port>
+\end{verbatim}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{./materials/app.png}
+\end{center}
+
+\end{document}

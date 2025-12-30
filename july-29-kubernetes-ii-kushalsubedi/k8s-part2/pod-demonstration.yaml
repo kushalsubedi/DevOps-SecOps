@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pending-pod
+spec:
+  nodeSelector:
+    non-existent: "true"  
+  containers:
+  - name: nginx
+    image: nginx
+
+--- 
+apiVersion: v1
+kind: Pod
+metadata:
+  name: running-pod
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: succeeded-pod
+spec:
+  containers:
+  - name: busybox
+    image: busybox
+    command: ["sh", "-c", "echo Hello; sleep 5"]
+  restartPolicy: Never
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: crashloopbackoff-pod
+  namespace: kushal-practical
+spec:
+  containers:
+  - name: busybox
+    image: busybox
+    command: ["sh", "-c", "exit 1"]
+  restartPolicy: Always

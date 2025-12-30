@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes Pod Lifecycle: A Practical Guide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Code+Pro:wght@400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #333;
+            background: #f4f1e8;
+            padding: 40px 20px;
+        }
+        
+        .book {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            position: relative;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 
+                -5px 0 10px rgba(0,0,0,0.1),
+                0 0 30px rgba(0,0,0,0.15);
+        }
+        
+        .book::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, #d4af37, #f4d03f);
+            border-radius: 4px 0 0 4px;
+            box-shadow: inset -2px 0 5px rgba(0,0,0,0.2);
+        }
+        
+        .book-spine {
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            white-space: nowrap;
+        }
+        
+        .page {
+            padding: 50px 60px;
+            background: #fefefe;
+            border-left: 40px solid transparent;
+            position: relative;
+        }
+        
+        .page::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 25px,
+                #e8e8e8 25px,
+                #e8e8e8 26px
+            );
+        }
+        
+        .book-cover {
+            text-align: center;
+            padding: 80px 60px 60px;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .cover-ornament {
+            width: 80px;
+            height: 4px;
+            background: #f39c12;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        
+        .cover-ornament::before,
+        .cover-ornament::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #f39c12;
+            border-radius: 50%;
+            top: -4px;
+        }
+        
+        .cover-ornament::before {
+            left: -6px;
+        }
+        
+        .cover-ornament::after {
+            right: -6px;
+        }
+        
+        .main-title {
+            font-size: 3.2em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 1.4em;
+            font-style: italic;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .author-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-top: 40px;
+        }
+        
+        .page-number {
+            position: absolute;
+            bottom: 30px;
+            right: 60px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .table-of-contents {
+            padding: 50px 60px;
+        }
+        
+        .toc-title {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2c3e50;
+            border-bottom: 3px double #bdc3c7;
+            padding-bottom: 20px;
+        }
+        
+        .toc-list {
+            list-style: none;
+            counter-reset: chapter-counter;
+        }
+        
+        .toc-item {
+            counter-increment: chapter-counter;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dotted #bdc3c7;
+        }
+        
+        .toc-item::before {
+            content: counter(chapter-counter, decimal-leading-zero);
+            font-weight: 600;
+            color: #3498db;
+            margin-right: 15px;
+        }
+        
+        .toc-text {
+            flex-grow: 1;
+        }
+        
+        .toc-page {
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+        
+        .chapter {
+            page-break-before: always;
+            padding: 50px 60px;
+        }
+        
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .chapter-number {
+            font-size: 1.2em;
+            color: #3498db;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .chapter-title {
+            font-size: 2.8em;
+            color: #2c3e50;
+            margin: 20px 0;
+            line-height: 1.2;
+        }
+        
+        .chapter-divider {
+            width: 100px;
+            height: 3px;
+            background: #f39c12;
+            margin: 30px auto;
+        }
+        
+        h2 {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin: 40px 0 20px 0;
+            border-bottom: 1px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 1.4em;
+            color: #34495e;
+            margin: 30px 0 15px 0;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+            text-indent: 30px;
+        }
+        
+        .first-paragraph {
+            text-indent: 0;
+            font-size: 1.1em;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 25px 0;
+            overflow-x: auto;
+            border-left: 4px solid #f39c12;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .yaml-key {
+            color: #3498db;
+        }
+        
+        .yaml-value {
+            color: #2ecc71;
+        }
+        
+        .yaml-string {
+            color: #e67e22;
+        }
+        
+        .yaml-comment {
+            color: #95a5a6;
+            font-style: italic;
+        }
+        
+        .screenshot {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .screenshot-caption {
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        .code-filename {
+            background: #34495e;
+            color: #ecf0f1;
+            padding: 8px 15px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 12px;
+            border-radius: 6px 6px 0 0;
+            margin: 25px 0 0 0;
+        }
+        
+        .code-filename + .code-block {
+            margin-top: 0;
+            border-radius: 0 0 6px 6px;
+        }
+        
+        .command {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 14px;
+            margin: 20px 0;
+            border-left: 4px solid #00ff00;
+        }
+        
+        .command::before {
+            content: '$ ';
+            color: #00ff00;
+            font-weight: bold;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #3498db;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 50%;
+            font-size: 16px;
+        }
+        
+        .highlight-box h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .states-diagram {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px dashed #bdc3c7;
+        }
+        
+        .state-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .state-box {
+            background: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        .arrow {
+            color: #7f8c8d;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        ul, ol {
+            margin: 20px 0 20px 40px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        
+        strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .page, .chapter, .table-of-contents {
+                padding: 30px 40px;
+            }
+            
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .chapter-title {
+                font-size: 2.2em;
+            }
+            
+            .state-flow {
+                flex-direction: column;
+            }
+            
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="book">
+        <div class="book-spine">KUBERNETES POD LIFECYCLE</div>
+        
+        <!-- Book Cover -->
+        <div class="book-cover">
+            <div class="cover-ornament"></div>
+            <h1 class="main-title">Kubernetes<br>Pod Lifecycle</h1>
+            <p class="subtitle">A Practical Guide to Container Orchestration</p>
+            <div class="cover-ornament"></div>
+            <p class="author-name">Kushal's Practical Guide</p>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+            <div class="page-number">i</div>
+            <h1 class="toc-title">Table of Contents</h1>
+            <ol class="toc-list">
+                <li class="toc-item">
+                    <span class="toc-text">Understanding Pod Lifecycle</span>
+                    <span class="toc-page">1</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-text">Simulating Pod States</span>
+                    <span class="toc-page">5</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-text">Working with ReplicaSets</span>
+                    <span class="toc-page">12</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-text">Deployment Rollbacks</span>
+                    <span class="toc-page">18</span>
+                </li>
+            </ol>
+        </div>
+        
+        <!-- Chapter 1 -->
+        <div class="chapter">
+            <div class="page-number">1</div>
+            <div class="chapter-header">
+                <div class="chapter-number">Chapter One</div>
+                <h1 class="chapter-title">Understanding Pod Lifecycle</h1>
+                <div class="chapter-divider"></div>
+            </div>
+            
+            <p class="first-paragraph">The Pod lifecycle represents the fundamental journey of containerized applications within a Kubernetes cluster. From the moment a Pod specification is submitted to the API server until its final termination, each Pod traverses through distinct states that reflect its current operational status.</p>
+            
+            <p>Understanding these states is paramount for effective troubleshooting, monitoring, and maintaining healthy applications in production environments. Each state transition provides valuable insights into the cluster's behavior and can help identify potential issues before they impact end users.</p>
+            
+            <div class="states-diagram">
+                <h3>Pod Lifecycle States</h3>
+                <div class="state-flow">
+                    <div class="state-box">Pending</div>
+                    <div class="arrow">→</div>
+                    <div class="state-box">Running</div>
+                    <div class="arrow">→</div>
+                    <div class="state-box">Succeeded</div>
+                </div>
+                <div style="margin: 20px 0;">
+                    <div class="state-flow">
+                        <div class="state-box" style="background: #e74c3c;">Failed</div>
+                        <div class="arrow">→</div>
+                        <div class="state-box" style="background: #f39c12;">Terminating</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Core Lifecycle States</h2>
+            
+            <h3>Pending State</h3>
+            <p>The Pending state occurs when a Pod has been accepted by the Kubernetes API server but has not yet been scheduled to run on any node. This intermediate state typically arises when the scheduler is evaluating resource requirements, node constraints, or waiting for necessary resources to become available.</p>
+            
+            <h3>Running State</h3>
+            <p>A Pod enters the Running state once it has been successfully bound to a node and all its containers have been created. At least one container is actively executing, starting, or restarting. This state indicates that the Pod is operational and serving its intended purpose.</p>
+            
+            <h3>Succeeded State</h3>
+            <p>The Succeeded state represents successful completion of all containers within the Pod. This state is particularly relevant for batch jobs, initialization tasks, or any workload designed to run to completion rather than continuously.</p>
+            
+            <h3>Failed State</h3>
+            <p>When at least one container in the Pod has terminated with a non-zero exit code or has been terminated by the system, the Pod enters the Failed state. This indicates that the workload encountered an error during execution.</p>
+            
+            <div class="highlight-box">
+                <h4>Key Insight</h4>
+                <p>The Pod lifecycle is designed to be declarative and self-healing. Kubernetes continuously monitors the desired state versus the actual state, taking corrective actions when discrepancies are detected.</p>
+            </div>
+        </div>
+        
+        <!-- Chapter 2 -->
+        <div class="chapter">
+            <div class="page-number">5</div>
+            <div class="chapter-header">
+                <div class="chapter-number">Chapter Two</div>
+                <h1 class="chapter-title">Simulating Pod States</h1>
+                <div class="chapter-divider"></div>
+            </div>
+            
+            <p class="first-paragraph">We can simulate different pod lifecycle states by creating pods with specific configurations that lead to those states. Here are examples of how to create pods in each of the mentioned states:</p>
+            
+            <h2>Pending Pod</h2>
+            <p>Pending pod is a pod that has been accepted by the Kubernetes system but has not yet been scheduled to run on a node. This can happen for various reasons, such as insufficient resources or unsatisfiable scheduling constraints.</p>
+            
+            <p>For pending pod we can create a pod with a node selector that does not match any existing nodes or set unsatisfiable resources.</p>
+            
+            <img src="materials/image100.png" alt="Pending Pod Configuration" class="screenshot">
+            <div class="screenshot-caption">Figure 2.1: Pending Pod YAML Configuration</div>
+            
+            <div class="code-filename">pending-pod.yaml</div>
+            <div class="code-block"><span class="yaml-key">apiVersion:</span> <span class="yaml-value">v1</span>
+<span class="yaml-key">kind:</span> <span class="yaml-value">Pod</span>
+<span class="yaml-key">metadata:</span>
+  <span class="yaml-key">name:</span> <span class="yaml-string">pending-pod</span>
+<span class="yaml-key">spec:</span>
+  <span class="yaml-key">nodeSelector:</span>
+    <span class="yaml-key">non-existent:</span> <span class="yaml-string">"true"</span>  
+  <span class="yaml-key">containers:</span>
+  - <span class="yaml-key">name:</span> <span class="yaml-string">nginx</span>
+    <span class="yaml-key">image:</span> <span class="yaml-string">nginx</span></div>
+            
+            <h2>Running Pod</h2>
+            <p>Running pod is a pod that is currently active and executing its containers.</p>
+            
+            <p>For running pod we can create a simple pod with nginx image.</p>
+            
+            <div class="code-filename">running-pod.yaml</div>
+            <div class="code-block"><span class="yaml-key">apiVersion:</span> <span class="yaml-value">v1</span>
+<span class="yaml-key">kind:</span> <span class="yaml-value">Pod</span>
+<span class="yaml-key">metadata:</span>
+  <span class="yaml-key">name:</span> <span class="yaml-string">running-pod</span>
+  <span class="yaml-key">namespace:</span> <span class="yaml-string">kushal-practical</span>
+<span class="yaml-key">spec:</span>
+  <span class="yaml-key">containers:</span>
+  - <span class="yaml-key">name:</span> <span class="yaml-string">nginx</span>    
+    <span class="yaml-key">image:</span> <span class="yaml-string">nginx</span></div>
+            
+            <img src="materials/image101.png" alt="Running Pod Status" class="screenshot">
+            <div class="screenshot-caption">Figure 2.2: Running Pod in kubectl output</div>
+            
+            <h2>Succeeded Pod</h2>
+            <p>A succeeded pod is a pod that has completed its execution successfully. We can create a pod that runs a command and exits successfully.</p>
+            
+            <div class="code-filename">succeeded-pod.yaml</div>
+            <div class="code-block"><span class="yaml-key">apiVersion:</span> <span class="yaml-value">v1</span>
+<span class="yaml-key">kind:</span> <span class="yaml-value">Pod</span>
+<span class="yaml-key">metadata:</span>
+  <span class="yaml-key">name:</span> <span class="yaml-string">succeeded-pod</span>
+  <span class="yaml-key">namespace:</span> <span class="yaml-string">kushal-practical</span>
+<span class="yaml-key">spec:</span>
+  <span class="yaml-key">containers:</span>
+  - <span class="yaml-key">name:</span> <span class="yaml-string">success-container</span>
+    <span class="yaml-key">image:</span> <span class="yaml-string">busybox</span>
+    <span class="yaml-key">command:</span> [<span class="yaml-string">"sh"</span>, <span class="yaml-string">"-c"</span>, <span class="yaml-string">"echo 'This pod has succeeded'; exit 0"</span>]
+  <span class="yaml-key">restartPolicy:</span> <span class="yaml-value">Never</span></div>
+            
+            <img src="materials/image102.png" alt="Succeeded Pod Status" class="screenshot">
+            <div class="screenshot-caption">Figure 2.3: Pod in Succeeded state</div>
+            
+            <h2>Terminating Pod</h2>
+            <p>A terminating pod is a pod that is in the process of being deleted. We can terminate a pod by deleting it using the kubectl delete command.</p>
+            
+            <div class="command">kubectl delete pod succeeded-pod</div>
+            
+            <img src="materials/image103.png" alt="Terminating Pod" class="screenshot">
+            <div class="screenshot-caption">Figure 2.4: Pod in Terminating state</div>
+            
+            <h2>CrashLoopBackOff Pod</h2>
+            <p>A CrashLoopBackOff pod is a pod that is repeatedly crashing and restarting. We can create a pod that runs a command that fails repeatedly using restart always policy.</p>
+            
+            <img src="materials/image104.png" alt="CrashLoopBackOff Configuration" class="screenshot">
+            <div class="screenshot-caption">Figure 2.5: CrashLoopBackOff Pod Configuration</div>
+            
+            <img src="materials/image105.png" alt="CrashLoopBackOff Status" class="screenshot">
+            <div class="screenshot-caption">Figure 2.6: Pod showing CrashLoopBackOff status</div>
+            
+            <div class="code-filename">crashloop-pod.yaml</div>
+            <div class="code-block"><span class="yaml-key">apiVersion:</span> <span class="yaml-value">v1</span>
+<span class="yaml-key">kind:</span> <span class="yaml-value">Pod</span>
+<span class="yaml-key">metadata:</span>
+  <span class="yaml-key">name:</span> <span class="yaml-string">crashloopbackoff-pod</span>
+  <span class="yaml-key">namespace:</span> <span class="yaml-string">kushal-practical</span>
+<span class="yaml-key">spec:</span>
+  <span class="yaml-key">containers:</span>
+  - <span class="yaml-key">name:</span> <span class="yaml-string">busybox</span>
+    <span class="yaml-key">image:</span> <span class="yaml-string">busybox</span>
+    <span class="yaml-key">command:</span> [<span class="yaml-string">"sh"</span>, <span class="yaml-string">"-c"</span>, <span class="yaml-string">"exit 1"</span>]
+  <span class="yaml-key">restartPolicy:</span> <span class="yaml-value">Always</span></div>
+            
+            <div class="highlight-box">
+                <h4>CrashLoopBackOff Behavior</h4>
+                <p>Kubernetes implements exponential backoff for failed containers, starting with a 10-second delay and doubling with each failure, up to a maximum of 5 minutes. This prevents resource exhaustion from rapidly failing containers.</p>
+            </div>
+        </div>
+        
+        <!-- Chapter 3 -->
+        <div class="chapter">
+            <div class="page-number">12</div>
+            <div class="chapter-header">
+                <div class="chapter-number">Chapter Three</div>
+                <h1 class="chapter-title">Working with ReplicaSets</h1>
+                <div class="chapter-divider"></div>
+            </div>
+            
+            <p class="first-paragraph">Replica set is a k8s resource that ensures a specified number of pod replicas are running at any given time. It is used to maintain the desired state of the application by automatically scaling the number of pods up or down based on the defined specifications. We can create a replica set that manages 4 replicas of a pod running nginx.</p>
+            
+            <div class="code-filename">nginx-replicaset.yaml</div>
+            <div class="code-block"><span class="yaml-key">apiVersion:</span> <span class="yaml-value">apps/v1</span>
+<span class="yaml-key">kind:</span> <span class="yaml-value">ReplicaSet</span>
+<span class="yaml-key">metadata:</span>
+  <span class="yaml-key">name:</span> <span class="yaml-string">nginx-replicaset</span>
+<span class="yaml-key">spec:</span>
+  <span class="yaml-key">replicas:</span> <span class="yaml-value">4</span>
+  <span class="yaml-key">selector:</span>
+    <span class="yaml-key">matchLabels:</span>
+      <span class="yaml-key">app:</span> <span class="yaml-string">nginx-demo</span>
+  <span class="yaml-key">template:</span>
+    <span class="yaml-key">metadata:</span>
+      <span class="yaml-key">labels:</span>
+        <span class="yaml-key">app:</span> <span class="yaml-string">nginx-demo</span>
+    <span class="yaml-key">spec:</span>
+      <span class="yaml-key">containers:</span>
+      - <span class="yaml-key">name:</span> <span class="yaml-string">nginx</span>
+        <span class="yaml-key">image:</span> <span class="yaml-string">nginx</span></div>
+            
+            <p>Viewing the pods created by the replica set:</p>
+            
+            <div class="command">kubectl get pods -l app=nginx-demo</div>
+            
+            <img src="materials/image106.png" alt="ReplicaSet Pods" class="screenshot">
+            <div class="screenshot-caption">Figure 3.1: Four pods managed by ReplicaSet</div>
+            
+            <p>After deleting some pods we can see that the replica set is automatically creating new pods to maintain the desired state of 4 replicas.</p>
+            
+            <img src="materials/image107.png" alt="Pod Deletion" class="screenshot">
+            <div class="screenshot-caption">Figure 3.2: Deleting a pod from the ReplicaSet</div>
+            
+            <img src="materials/image108.png" alt="Self-Healing" class="screenshot">
+            <div class="screenshot-caption">Figure 3.3: ReplicaSet automatically creates replacement pod</div>
+            
+            <p><strong>What happen after deletion</strong></p>
+            <p>After we delete the 1 pod of replicaset the replica set will automatically create a new pod to maintain the desired state of 4 replicas. This is because the replica set continuously monitors the number of pods and ensures that the specified number of replicas is always running.</p>
+            
+            <p><strong>How does Replicaset identify which pod is "missing" ?</strong></p>
+            <p>Replica set use label selectors to identify the pods that are missing or need to be created. When a pod is deleted, the replica set checks the current state of the pods and compares it with the desired state defined in the replica set specification. If it finds that the number of running pods is less than the desired number, it creates a new pod to fill the gap.</p>
+            
+            <p><strong>Manually change the label of one pod to not match the selector. Does ReplicaSet fix it ?</strong></p>
+            <p>To manually change the label of one pod to not match the selector, we can use the following command:</p>
+            
+            <div class="command">kubectl label pod &lt;pod-name&gt; app=nginx-demo-2 --overwrite</div>
+            
+            <img src="materials/image109.png" alt="Label Change" class="screenshot">
+            <div class="screenshot-caption">Figure 3.4: Changing pod labels manually</div>
+            
+            <p>After we manually change the label of one pod the label changed pod is treated as a standalone pod and is no longer managed by the replica set. The replica set will not fix it or create a new pod to match the selector. It will continue to manage the other pods that match the selector., but the replicaset will create a new pod to maintain the desired state of 4 replicas. so we can see total of 5 pods running.</p>
+            
+            <img src="materials/image110.png" alt="Orphaned Pod" class="screenshot">
+            <div class="screenshot-caption">Figure 3.5: Result showing 5 pods total (4 managed + 1 orphaned)</div>
+            
+            <p>This results in five Pods total: four managed by the ReplicaSet and one orphaned Pod running independently.</p>
+            
+            <p>This behavior demonstrates the declarative nature of Kubernetes: it continuously works toward maintaining the desired state as defined in the ReplicaSet specification.</p>
+        </div>
+        
+        <!-- Chapter 4 -->
+        <div class="chapter">
+            <div class="page-number">18</div>
+            <div class="chapter-header">
+                <div class="chapter-number">Chapter Four</div>
+                <h1 class="chapter-title">Deployment Rollbacks</h1>
+                <div class="chapter-divider"></div>
+            </div>
+            
+            <p class="first-paragraph">Rollbacks in k8s are used to revert a deployment to a previous version in case of issues or failures. This allows us to quickly restore the application to a known good state without having to manually recreate the previous configuration.</p>
+            
+            <p>To simulate a rollback scenario let us create a deployment file with initial version</p>
+            
+            <div class="code-filename">nginx-deployment.yaml</div>
+            <div class="code-block"><span class="yaml-key">apiVersion:</span> <span class="yaml-value">apps/v1</span>
+<span class="yaml-key">kind:</span> <span class="yaml-value">Deployment</span>
+<span class="yaml-key">metadata:</span>
+  <span class="yaml-key">name:</span> <span class="yaml-string">nginx-deploy</span>
+<span class="yaml-key">spec:</span>
+  <span class="yaml-key">replicas:</span> <span class="yaml-value">2</span>
+  <span class="yaml-key">selector:</span>
+    <span class="yaml-key">matchLabels:</span>
+      <span class="yaml-key">app:</span> <span class="yaml-string">nginx-app</span>
+  <span class="yaml-key">template:</span>
+    <span class="yaml-key">metadata:</span>
+      <span class="yaml-key">labels:</span>
+        <span class="yaml-key">app:</span> <span class="yaml-string">nginx-app</span>
+    <span class="yaml-key">spec:</span>
+      <span class="yaml-key">containers:</span>
+      - <span class="yaml-key">name:</span> <span class="yaml-string">nginx</span>
+        <span class="yaml-key">image:</span> <span class="yaml-string">nginx:1.19</span></div>
+            
+            <p>Next apply the deployment using the command:</p>
+            <div class="command">kubectl apply -f rollback.yaml</div>
+            
+            <p><strong>Now</strong> rollout the deployment to see the current state:</p>
+            <div class="command">kubectl rollout status deployment nginx-deploy</div>
+            
+            <img src="materials/image111.png" alt="Initial Deployment" class="screenshot">
+            <div class="screenshot-caption">Figure 4.1: Initial deployment with nginx:1.19</div>
+            
+            <p>Let us set nginx image tag to 1.25 manually</p>
+            
+            <img src="materials/image112.png" alt="Image Update" class="screenshot">
+            <div class="screenshot-caption">Figure 4.2: Updating deployment to nginx:1.25</div>
+            
+            <p>Now rollout the deployment to see the current state and check the image version of the pods</p>
+            
+            <img src="materials/image113.png" alt="Rollout Status" class="screenshot">
+            <div class="screenshot-caption">Figure 4.3: Deployment rollout status and image verification</div>
+            
+            <div class="command">kubectl rollout undo deployment nginx-deploy</div>
+            
+            <p>Now Let us perform rollout undo to revert the deployment to the previous state</p>
+            
+            <img src="materials/image.png" alt="Rollback Success" class="screenshot">
+            <div class="screenshot-caption">Figure 4.4: Successful rollback to nginx:1.19</div>
+            
+            <p>We can see that our image version is reverted to 1.19</p>
+            
+            <div class="highlight-box">
+                <h4>Rollback Process</h4>
+                <p>The rollback command reverts the deployment to the immediately previous revision, ensuring rapid recovery from problematic updates. Kubernetes maintains revision history to enable this functionality.</p>
+            </div>
+        </div>
+        
+        <!-- Conclusion -->
+        <div class="chapter">
+            <div class="page-number">25</div>
+            <div class="chapter-header">
+                <div class="chapter-number">Conclusion</div>
+                <h1 class="chapter-title">Key Takeaways</h1>
+                <div class="chapter-divider"></div>
+            </div>
+            
+            <p class="first-paragraph">Throughout this practical guide, we've explored the fundamental concepts of Pod lifecycle management in Kubernetes. These concepts form the foundation for effective container orchestration and application deployment strategies.</p>
+            
+            <h2>Essential Concepts Mastered</h2>
+            
+            <div class="highlight-box">
+                <h4>Pod Lifecycle Awareness</h4>
+                <p>Understanding lifecycle states enables effective troubleshooting and proactive monitoring of applications in production environments.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>ReplicaSet Reliability</h4>
+                <p>ReplicaSets provide self-healing capabilities through continuous state reconciliation, ensuring application availability even during individual Pod failures.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Deployment Flexibility</h4>
+                <p>Deployments offer sophisticated update strategies and rollback mechanisms, enabling safe and controlled application updates in production.</p>
+            </div>
+            
+            <h2>Moving Forward</h2>
+            <p>The concepts explored in this guide provide a solid foundation for advanced Kubernetes topics such as:</p>
+            
+            <ul>
+                <li>Advanced scheduling and affinity rules</li>
+                <li>Resource management and quality of service</li>
+                <li>Network policies and service mesh integration</li>
+                <li>Persistent volume management</li>
+                <li>Cluster autoscaling and pod disruption budgets</li>
+            </ul>
+            
+            <p>By mastering these fundamentals and practicing with real examples, you've built the confidence needed for effective Kubernetes cluster management and application deployment in production environments.</p>
+            
+            <div class="highlight-box">
+                <h4>Final Note</h4>
+                <p>Remember that Kubernetes is designed around declarative management principles. The cluster continuously works toward maintaining your desired state, automatically handling failures and inconsistencies along the way.</p>
+            </div>
+        </div>
+        
+        <!-- Back Cover -->
+        <div class="book-cover" style="background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);">
+            <div class="cover-ornament"></div>
+            <h2 style="font-size: 2em; margin-bottom: 30px;">About This Guide</h2>
+            <p style="font-size: 1.1em; line-height: 1.6; text-align: left; max-width: 500px; margin: 0 auto;">This practical guide provides hands-on experience with Kubernetes Pod lifecycle management, ReplicaSets, and Deployments. Through real examples and detailed explanations, readers gain the knowledge needed for effective container orchestration in production environments.</p>
+            
+            <div style="margin: 40px 0; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                <p style="font-size: 1em; font-style: italic;">"Understanding Pod lifecycles is fundamental to mastering Kubernetes. This guide bridges theory and practice perfectly."</p>
+            </div>
+            
+            <div class="cover-ornament"></div>
+        </div>
+    </div>
+</body>
+</html>4: Successful rollback to nginx:1.19</div>
+            
+            <p>We can see that our image version is reverted to 1.19</p>4: Successful rollback to nginx:1.19</div>
+            
+            <p>This command reverts the deployment to the previous revision, ensuring rapid recovery from problematic updates.</p>
+            
+            <div class="highlight-box">
+                <h4>Rollout History</h4>
+                <p>Kubernetes maintains a history of deployment revisions, allowing you to rollback to any previous version, not just the immediately preceding one. Use <code>kubectl rollout history deployment/nginx-deploy</code> to view available revisions.</p>
+            </div>
+            
+            <h2>Best Practices</h2>
+            <p>When working with deployments and rollbacks, consider these essential practices:</p>
+            
+            <ul>
+                <li><strong>Health Checks:</strong> Always implement readiness and liveness probes to ensure automatic detection of problematic deployments.</li>
+                <li><strong>Gradual Rollouts:</strong> Use rolling update strategies to minimize service disruption during updates.</li>
+                <li><strong>Monitoring:</strong> Establish comprehensive monitoring to quickly identify when rollbacks are necessary.</li>
+                <li><strong>Testing:</strong> Thoroughly test new versions in staging environments before production deployment.</li>
+            </ul>
+        </div>
+        
+        <!-- Conclusion -->
+        <div class="chapter">
+            <div class="page-number">25</div>
+            <div class="chapter-header">
+                <div class="chapter-number">Conclusion</div>
+                <h1 class="chapter-title">Key Takeaways</h1>
+                <div class="chapter-divider"></div>
+            </div>
+            
+            <p class="first-paragraph">Throughout this practical guide, we've explored the fundamental concepts of Pod lifecycle management in Kubernetes. These concepts form the foundation for effective container orchestration and application deployment strategies.</p>
+            
+            <h2>Essential Concepts Mastered</h2>
+            
+            <div class="highlight-box">
+                <h4>Pod Lifecycle Awareness</h4>
+                <p>Understanding lifecycle states enables effective troubleshooting and proactive monitoring of applications in production environments.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>ReplicaSet Reliability</h4>
+                <p>ReplicaSets provide self-healing capabilities through continuous state reconciliation, ensuring application availability even during individual Pod failures.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Deployment Flexibility</h4>
+                <p>Deployments offer sophisticated update strategies and rollback mechanisms, enabling safe and controlled application updates in production.</p>
+            </div>
+            
+            <h2>Moving Forward</h2>
+            <p>The concepts explored in this guide provide a solid foundation for advanced Kubernetes topics such as:</p>
+            
+            <ul>
+                <li>Advanced scheduling and affinity rules</li>
+                <li>Resource management and quality of service</li>
+                <li>Network policies and service mesh integration</li>
+                <li>Persistent volume management</li>
+                <li>Cluster autoscaling and pod disruption budgets</li>
+            </ul>
+            
+            <p>By mastering these fundamentals and practicing with real examples, you've built the confidence needed for effective Kubernetes cluster management and application deployment in production environments.</p>
+            
+            <div class="highlight-box">
+                <h4>Final Note</h4>
+                <p>Remember that Kubernetes is designed around declarative management principles. The cluster continuously works toward maintaining your desired state, automatically handling failures and inconsistencies along the way.</p>
+            </div>
+        </div>
+        
+        <!-- Back Cover -->
+        <div class="book-cover" style="background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);">
+            <div class="cover-ornament"></div>
+            <h2 style="font-size: 2em; margin-bottom: 30px;">About This Guide</h2>
+            <p style="font-size: 1.1em; line-height: 1.6; text-align: left; max-width: 500px; margin: 0 auto;">This practical guide provides hands-on experience with Kubernetes Pod lifecycle management, ReplicaSets, and Deployments. Through real examples and detailed explanations, readers gain the knowledge needed for effective container orchestration in production environments.</p>
+            
+            <div style="margin: 40px 0; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                <p style="font-size: 1em; font-style: italic;">"Understanding Pod lifecycles is fundamental to mastering Kubernetes. This guide bridges theory and practice perfectly."</p>
+            </div>
+            
+            <div class="cover-ornament"></div>
+        </div>
+    </div>
+</body>
+</html>

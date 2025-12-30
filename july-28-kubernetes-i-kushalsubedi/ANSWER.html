@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>ANSWER.md</title>
+	<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+	<style>
+		/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+		/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+		body {
+			font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+			font-size: var(--vscode-markdown-font-size, 14px);
+			padding: 0 26px;
+			line-height: var(--vscode-markdown-line-height, 22px);
+			word-wrap: break-word;
+		}
+
+		#code-csp-warning {
+			position: fixed;
+			top: 0;
+			right: 0;
+			color: white;
+			margin: 16px;
+			text-align: center;
+			font-size: 12px;
+			font-family: sans-serif;
+			background-color: #444444;
+			cursor: pointer;
+			padding: 6px;
+			box-shadow: 1px 1px 1px rgba(0, 0, 0, .25);
+		}
+
+		#code-csp-warning:hover {
+			text-decoration: none;
+			background-color: #007acc;
+			box-shadow: 2px 2px 2px rgba(0, 0, 0, .25);
+		}
+
+		body.scrollBeyondLastLine {
+			margin-bottom: calc(100vh - 22px);
+		}
+
+		body.showEditorSelection .code-line {
+			position: relative;
+		}
+
+		body.showEditorSelection .code-active-line:before,
+		body.showEditorSelection .code-line:hover:before {
+			content: "";
+			display: block;
+			position: absolute;
+			top: 0;
+			left: -12px;
+			height: 100%;
+		}
+
+		body.showEditorSelection li.code-active-line:before,
+		body.showEditorSelection li.code-line:hover:before {
+			left: -30px;
+		}
+
+		.vscode-light.showEditorSelection .code-active-line:before {
+			border-left: 3px solid rgba(0, 0, 0, 0.15);
+		}
+
+		.vscode-light.showEditorSelection .code-line:hover:before {
+			border-left: 3px solid rgba(0, 0, 0, 0.40);
+		}
+
+		.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+			border-left: none;
+		}
+
+		.vscode-dark.showEditorSelection .code-active-line:before {
+			border-left: 3px solid rgba(255, 255, 255, 0.4);
+		}
+
+		.vscode-dark.showEditorSelection .code-line:hover:before {
+			border-left: 3px solid rgba(255, 255, 255, 0.60);
+		}
+
+		.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+			border-left: none;
+		}
+
+		.vscode-high-contrast.showEditorSelection .code-active-line:before {
+			border-left: 3px solid rgba(255, 160, 0, 0.7);
+		}
+
+		.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+			border-left: 3px solid rgba(255, 160, 0, 1);
+		}
+
+		.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+			border-left: none;
+		}
+
+		img {
+			max-width: 100%;
+			max-height: 100%;
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+		a:hover {
+			text-decoration: underline;
+		}
+
+		a:focus,
+		input:focus,
+		select:focus,
+		textarea:focus {
+			outline: 1px solid -webkit-focus-ring-color;
+			outline-offset: -1px;
+		}
+
+		hr {
+			border: 0;
+			height: 2px;
+			border-bottom: 2px solid;
+		}
+
+		h1 {
+			padding-bottom: 0.3em;
+			line-height: 1.2;
+			border-bottom-width: 1px;
+			border-bottom-style: solid;
+		}
+
+		h1,
+		h2,
+		h3 {
+			font-weight: normal;
+		}
+
+		table {
+			border-collapse: collapse;
+		}
+
+		table>thead>tr>th {
+			text-align: left;
+			border-bottom: 1px solid;
+		}
+
+		table>thead>tr>th,
+		table>thead>tr>td,
+		table>tbody>tr>th,
+		table>tbody>tr>td {
+			padding: 5px 10px;
+		}
+
+		table>tbody>tr+tr>td {
+			border-top: 1px solid;
+		}
+
+		blockquote {
+			margin: 0 7px 0 5px;
+			padding: 0 16px 0 10px;
+			border-left-width: 5px;
+			border-left-style: solid;
+		}
+
+		code {
+			font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+			font-size: 1em;
+			line-height: 1.357em;
+		}
+
+		body.wordWrap pre {
+			white-space: pre-wrap;
+		}
+
+		pre:not(.hljs),
+		pre.hljs code>div {
+			padding: 16px;
+			border-radius: 3px;
+			overflow: auto;
+		}
+
+		pre code {
+			color: var(--vscode-editor-foreground);
+			tab-size: 4;
+		}
+
+		/** Theming */
+
+		.vscode-light pre {
+			background-color: rgba(220, 220, 220, 0.4);
+		}
+
+		.vscode-dark pre {
+			background-color: rgba(10, 10, 10, 0.4);
+		}
+
+		.vscode-high-contrast pre {
+			background-color: rgb(0, 0, 0);
+		}
+
+		.vscode-high-contrast h1 {
+			border-color: rgb(0, 0, 0);
+		}
+
+		.vscode-light table>thead>tr>th {
+			border-color: rgba(0, 0, 0, 0.69);
+		}
+
+		.vscode-dark table>thead>tr>th {
+			border-color: rgba(255, 255, 255, 0.69);
+		}
+
+		.vscode-light h1,
+		.vscode-light hr,
+		.vscode-light table>tbody>tr+tr>td {
+			border-color: rgba(0, 0, 0, 0.18);
+		}
+
+		.vscode-dark h1,
+		.vscode-dark hr,
+		.vscode-dark table>tbody>tr+tr>td {
+			border-color: rgba(255, 255, 255, 0.18);
+		}
+
+		:not(pre):not(.hljs)>code {
+			color: #000;
+			/* dark text */
+			font-weight: bold;
+			/* bold */
+			background: #f0f0f0;
+			/* optional: light gray background for contrast */
+			padding: 2px 4px;
+			/* optional: spacing for better readability */
+			border-radius: 3px;
+			/* optional: rounded edges */
+		}
+	</style>
+
+	<style>
+		/* Tomorrow Theme */
+		/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+		/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+		/* Tomorrow Comment */
+		.hljs-comment,
+		.hljs-quote {
+			color: #8e908c;
+		}
+
+		/* Tomorrow Red */
+		.hljs-variable,
+		.hljs-template-variable,
+		.hljs-tag,
+		.hljs-name,
+		.hljs-selector-id,
+		.hljs-selector-class,
+		.hljs-regexp,
+		.hljs-deletion {
+			color: #c82829;
+		}
+
+		/* Tomorrow Orange */
+		.hljs-number,
+		.hljs-built_in,
+		.hljs-builtin-name,
+		.hljs-literal,
+		.hljs-type,
+		.hljs-params,
+		.hljs-meta,
+		.hljs-link {
+			color: #f5871f;
+		}
+
+		/* Tomorrow Yellow */
+		.hljs-attribute {
+			color: #eab700;
+		}
+
+		/* Tomorrow Green */
+		.hljs-string,
+		.hljs-symbol,
+		.hljs-bullet,
+		.hljs-addition {
+			color: #718c00;
+		}
+
+		/* Tomorrow Blue */
+		.hljs-title,
+		.hljs-section {
+			color: #4271ae;
+		}
+
+		/* Tomorrow Purple */
+		.hljs-keyword,
+		.hljs-selector-tag {
+			color: #8959a8;
+		}
+
+		.hljs {
+			display: block;
+			overflow-x: auto;
+			color: #4d4d4c;
+			padding: 0.5em;
+		}
+
+		.hljs-emphasis {
+			font-style: italic;
+		}
+
+		.hljs-strong {
+			font-weight: bold;
+		}
+	</style>
+
+	<style>
+		/*
+ * Markdown PDF CSS
+ */
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+			padding: 0 12px;
+		}
+
+		pre {
+			background-color: #f8f8f8;
+			border: 1px solid #cccccc;
+			border-radius: 3px;
+			overflow-x: auto;
+			white-space: pre-wrap;
+			overflow-wrap: break-word;
+		}
+
+		pre:not(.hljs) {
+			padding: 23px;
+			line-height: 19px;
+		}
+
+		blockquote {
+			background: rgba(127, 127, 127, 0.1);
+			border-color: rgba(0, 122, 204, 0.5);
+		}
+
+		.emoji {
+			height: 1.4em;
+		}
+
+		code {
+			font-size: 14px;
+			line-height: 19px;
+		}
+
+		/* for inline code */
+		:not(pre):not(.hljs)>code {
+			color: #C9AE75;
+			/* Change the old color so it seems less like an error */
+			font-size: inherit;
+		}
+
+		/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+		.page {
+			page-break-after: always;
+		}
+
+		pre code {
+			color: #000;
+			font-weight: bold;
+		}
+	</style>
+
+	<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+
+<body>
+	<script>
+		mermaid.initialize({
+			startOnLoad: true,
+			theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+				? 'dark'
+				: 'default'
+		});
+	</script>
+	<h2 id="kubernetes-local-setup">Kubernetes local setup</h2>
+	<p><strong>What is kubernetes?</strong>
+		Kubernetes is an open-source platform designed to automate deploying, scaling, and operating application
+		containers. it offers auto healing, load balancing, and scaling of applications.</p>
+	<h2 id="ways-to-set-up-kubernetes-locally">Ways to set up Kubernetes locally</h2>
+	<p>We can use different methods to set up kubernetes locally. Some methods are:</p>
+	<ul>
+		<li><strong>Minikube</strong>: A tool that runs a single-node Kubernetes cluster on your local machine. It is
+			easy to set up and provides a good environment for development and testing.</li>
+		<li><strong>Kubeadm</strong>: A tool that helps you bootstrap a Kubernetes cluster. It is more suitable for
+			production-like environments and allows you to create a multi-node cluster.</li>
+		<li><strong>Kind</strong>: A tool that runs Kubernetes clusters in Docker containers. It is useful for testing
+			and development purposes.</li>
+	</ul>
+	<h2 id="setting-up-kubeadm-cluster-1-master-1-worker-node">Setting up KUBEADM cluster 1 master 1 worker node.</h2>
+	<p>Kubeadm provide a way to create a local k8s cluster to create a kubeadm cluster we need to follow the steps given
+		below.</p>
+	<h3 id="prerequisites">Prerequisites</h3>
+	<ul>
+		<li><strong>VMs</strong>: You need at least one VM for the master node and one for the worker node. Ensure that
+			both VMs have a compatible OS (like Ubuntu 22.04 (Working) or CentOS or Fedora (require some additional
+			steps)).</li>
+		<li><strong>Container Runtime</strong>: Install <code>containerd</code> as the container runtime on both nodes.
+		</li>
+		<li><strong>CNI Plugin</strong>: Use Cilium as the CNI plugin for networking.</li>
+	</ul>
+	<h2 id="let-us-create-a-k8s-cluster-using-kubeadm-using-vagrant-and-kvmqemu">Let us create a k8s cluster using
+		kubeadm using vagrant and kvm/QEMU.</h2>
+	<h3 id="step-1-install-prerequisites">Step 1: Install Prerequisites</h3>
+	<ol>
+		<li><strong>Install Vagrant</strong>: Install Vagrant on your machine. <code>sudo pacman -S vagrant</code> for
+			arch based linux.</li>
+		<li><strong>Install KVM/QEMU</strong>: Ensure that KVM/QEMU is installed and configured on your machine. You can
+			check if KVM is available by running <code>lsmod | grep kvm</code>.</li>
+	</ol>
+	<pre class="hljs"><code><div>❯ lsmod | grep kvm
+kvm_intel             434176  8
+kvm                  1388544  5 kvm_intel
+irqbypass              12288  1 kvm
+❯
+
+~/Desktop/Desktop/Fellow/july-28-kubernetes-i-kushalsubedi main
+❯
+</div></code></pre>
+	<p><strong>Follow the bash to install kvm on your machine</strong>.</p>
+	<pre class="hljs"><code><div>sudo pacman -S qemu libvirt virt-manager
+sudo systemctl <span class="hljs-built_in">enable</span> --now libvirtd
+sudo usermod -aG libvirt $(whoami)
+</div></code></pre>
+	<p>Vagrant script to create a VM with KVM/QEMU:</p>
+	<p>on <code>/home/kushal/vagrant-projects/k8s</code> create a file named <code>Vagrantfile</code> with the following
+		content:</p>
+	<pre class="hljs"><code><div>VAGRANTFILE_API_VERSION = <span class="hljs-string">"2"</span>
+
+MASTER_NODES = {
+  <span class="hljs-string">"master"</span> =&gt; <span class="hljs-string">"192.168.209.50"</span>
+}
+
+WORKER_NODES = {
+<span class="hljs-string">"worker1"</span> =&gt; <span class="hljs-string">"192.168.209.51"</span>
+}
+
+Vagrant.configure(VAGRANTFILE_API_VERSION) <span class="hljs-keyword">do</span> <span class="hljs-params">|config|</span>
+  config.vm.box = <span class="hljs-string">"generic/centos9s"</span>
+  config.vm.box_version = <span class="hljs-string">"4.3.12"</span>
+
+  (MASTER_NODES.merge(WORKER_NODES)).each <span class="hljs-keyword">do</span> <span class="hljs-params">|name, ip|</span>
+    config.vm.define name <span class="hljs-keyword">do</span> <span class="hljs-params">|node|</span>
+      node.vm.hostname = name
+      node.vm.network <span class="hljs-string">"private_network"</span>, <span class="hljs-symbol">ip:</span> ip, <span class="hljs-symbol">libvirt__network_name:</span> <span class="hljs-string">"vagrant-libvirt"</span>
+
+      node.vm.provider <span class="hljs-symbol">:libvirt</span> <span class="hljs-keyword">do</span> <span class="hljs-params">|lv|</span>
+        lv.memory = name.start_with?(<span class="hljs-string">"master"</span>) ? <span class="hljs-number">2048</span> : <span class="hljs-number">2048</span>
+        lv.cpus = name.start_with?(<span class="hljs-string">"master"</span>) ? <span class="hljs-number">2</span> : <span class="hljs-number">2</span>
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+</div></code></pre>
+	<p>The above script creates 2 vms with 2GB ram and 2 CPUs each. The master node and the worker node are assigned
+		static IPs in the private network. and they both run centos 9 generic.</p>
+	<h3 id="apply-the-vagrantfile">Apply the Vagrantfile</h3>
+	<p>Run the following command to create the VMs:</p>
+	<pre class="hljs"><code><div>vagrant up
+</div></code></pre>
+	<p>after applying the vagrant file check the status of the vms using:</p>
+	<pre class="hljs"><code><div>vagrant status
+</div></code></pre>
+	<p><img src="/materials/image.png" alt="alt text"></p>
+	<h2 id="creating-kubeadm-cluster">Creating Kubeadm cluster.</h2>
+	<p><strong>SSH into master node</strong></p>
+	<pre class="hljs"><code><div>vagrant ssh master
+</div></code></pre>
+	<p>switch to root user</p>
+	<pre class="hljs"><code><div>sudo su -
+</div></code></pre>
+	<h2 id="follow-given-script-to-setup-kubeadm-clustermaster-only">Follow given script to setup kubeadm
+		cluster.[Master only]</h2>
+	<pre class="hljs"><code><div><span class="hljs-meta">#!/bin/bash
+</span>
+<span class="hljs-comment"># Disable SELinux</span>
+setenforce 0
+sed -i <span class="hljs-string">'s/^SELINUX=enforcing$/SELINUX=permissive/'</span> /etc/selinux/config
+
+<span class="hljs-comment"># Disable swap</span>
+swapoff -a
+sed -i.bak <span class="hljs-string">'/ swap /s/^/#/'</span> /etc/fstab
+
+<span class="hljs-comment"># Load kernel modules</span>
+modprobe overlay
+modprobe br_netfilter
+
+<span class="hljs-comment"># Persist kernel module loading</span>
+cat &lt;&lt;EOF | sudo tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+
+<span class="hljs-comment"># Set sysctl params</span>
+cat &lt;&lt;EOF | sudo tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables  = 1
+net.ipv4.ip_forward                 = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+EOF
+
+<span class="hljs-comment"># Apply sysctl params</span>
+sysctl --system
+
+<span class="hljs-comment"># Disable firewalld</span>
+sudo systemctl <span class="hljs-built_in">disable</span> --now firewalld
+
+<span class="hljs-comment"># Install containerd</span>
+sudo dnf -y install dnf-plugins-core
+sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+sudo yum install -y containerd.io
+
+<span class="hljs-comment"># Configure containerd</span>
+sudo mkdir -p /etc/containerd
+containerd config default | sudo tee /etc/containerd/config.toml
+sudo sed -i <span class="hljs-string">'s/SystemdCgroup = false/SystemdCgroup = true/'</span> /etc/containerd/config.toml
+sudo systemctl <span class="hljs-built_in">enable</span> --now containerd
+
+<span class="hljs-comment"># Add Kubernetes repo</span>
+cat &lt;&lt;EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
+[kubernetes]
+name=Kubernetes
+baseurl=https://pkgs.k8s.io/core:/stable:/v1.32/rpm/
+enabled=1
+gpgcheck=1
+gpgkey=https://pkgs.k8s.io/core:/stable:/v1.32/rpm/repodata/repomd.xml.key
+exclude=kubelet kubeadm kubectl cri-tools kubernetes-cni
+EOF
+
+<span class="hljs-comment"># Install Kubernetes tools</span>
+sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+sudo systemctl <span class="hljs-built_in">enable</span> --now kubelet
+
+<span class="hljs-comment"># Initialize Kubernetes (only on master/control-plane node)</span>
+kubeadm init --pod-network-cidr=10.1.0.0/16
+
+
+
+<span class="hljs-comment"># Install Cilium CLI</span>
+CILIUM_CLI_VERSION=$(curl -s https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt)
+CLI_ARCH=amd64
+<span class="hljs-keyword">if</span> [ <span class="hljs-string">"<span class="hljs-variable">$(uname -m)</span>"</span> = <span class="hljs-string">"aarch64"</span> ]; <span class="hljs-keyword">then</span> CLI_ARCH=arm64; <span class="hljs-keyword">fi</span>
+curl -L --fail --remote-name-all https://github.com/cilium/cilium-cli/releases/download/<span class="hljs-variable">${CILIUM_CLI_VERSION}</span>/cilium-linux-<span class="hljs-variable">${CLI_ARCH}</span>.tar.gz{,.sha256sum}
+sha256sum --check cilium-linux-<span class="hljs-variable">${CLI_ARCH}</span>.tar.gz.sha256sum
+sudo tar xzvfC cilium-linux-<span class="hljs-variable">${CLI_ARCH}</span>.tar.gz /usr/bin
+rm cilium-linux-<span class="hljs-variable">${CLI_ARCH}</span>.tar.gz{,.sha256sum}
+
+<span class="hljs-comment">#fix cilium</span>
+<span class="hljs-built_in">export</span> KUBECONFIG=/etc/kubernetes/admin.conf
+
+<span class="hljs-comment"># Install Cilium CNI</span>
+cilium install
+
+<span class="hljs-comment"># Verify</span>
+kubectl get nodes -o wide
+kubectl get pods -A -o wide
+</div></code></pre>
+	<p>after running the above script. check the status of CNI</p>
+	<pre class="hljs"><code><div>cilium status
+</div></code></pre>
+	<p><img src="/materials/image-1.png" alt="alt text"></p>
+	<p>NOw add a worker node to the cluster.
+		<strong>SSH into worker node</strong>
+	</p>
+	<pre class="hljs"><code><div>vagrant ssh worker1
+</div></code></pre>
+	<p>switch to root user</p>
+	<pre class="hljs"><code><div>sudo su -
+</div></code></pre>
+	<h2 id="follow-given-script-for-setup-worker-only">Follow given script For setup. [Worker only]</h2>
+	<pre class="hljs"><code><div><span class="hljs-meta">#!/bin/bash
+</span>
+<span class="hljs-comment"># Disable SELinux</span>
+setenforce 0
+sed -i <span class="hljs-string">'s/^SELINUX=enforcing$/SELINUX=permissive/'</span> /etc/selinux/config
+
+<span class="hljs-comment"># Disable swap</span>
+swapoff -a
+sed -i.bak <span class="hljs-string">'/ swap /s/^/#/'</span> /etc/fstab
+
+<span class="hljs-comment"># Load kernel modules</span>
+modprobe overlay
+modprobe br_netfilter
+
+<span class="hljs-comment"># Persist kernel module loading</span>
+cat &lt;&lt;EOF | sudo tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+
+<span class="hljs-comment"># Set sysctl params</span>
+cat &lt;&lt;EOF | sudo tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables  = 1
+net.ipv4.ip_forward                 = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+EOF
+
+<span class="hljs-comment"># Apply sysctl params</span>
+sysctl --system
+
+<span class="hljs-comment"># Disable firewalld</span>
+sudo systemctl <span class="hljs-built_in">disable</span> --now firewalld
+
+<span class="hljs-comment"># Install containerd</span>
+sudo dnf -y install dnf-plugins-core
+sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+sudo yum install -y containerd.io
+
+<span class="hljs-comment"># Configure containerd</span>
+sudo mkdir -p /etc/containerd
+containerd config default | sudo tee /etc/containerd/config.toml
+sudo sed -i <span class="hljs-string">'s/SystemdCgroup = false/SystemdCgroup = true/'</span> /etc/containerd/config.toml
+sudo systemctl <span class="hljs-built_in">enable</span> --now containerd
+
+<span class="hljs-comment"># Add Kubernetes repo</span>
+cat &lt;&lt;EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
+[kubernetes]
+name=Kubernetes
+baseurl=https://pkgs.k8s.io/core:/stable:/v1.32/rpm/
+enabled=1
+gpgcheck=1
+gpgkey=https://pkgs.k8s.io/core:/stable:/v1.32/rpm/repodata/repomd.xml.key
+exclude=kubelet kubeadm kubectl cri-tools kubernetes-cni
+EOF
+
+<span class="hljs-comment"># Install Kubernetes tools</span>
+sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+sudo systemctl <span class="hljs-built_in">enable</span> --now kubelet
+</div></code></pre>
+	<p>Now join the worker node to the master node.</p>
+	<p>on your master node run the following command to get the join command.</p>
+	<pre class="hljs"><code><div>kubeadm token create --<span class="hljs-built_in">print</span>-join-command
+</div></code></pre>
+	<pre class="hljs"><code><div>kubeadm join 192.168.121.192:6443 --token cefbuh.2mc8ve3f83hv1cln --discovery-token-ca-cert-hash sha256:e42e105bbd9d49769c3b28a7c880832279624dd40122838c6e01e91d084f4424
+</div></code></pre>
+	<p>after joining the worker node to the master node. check the status of the nodes.</p>
+	<pre class="hljs"><code><div>kubectl get nodes -o wide
+</div></code></pre>
+	<p><img src="/materials/image-2.png" alt="alt text"></p>
+	<p>we can see that the worker node is in <code>Ready</code> state.</p>
+	<p>now create a sample nginx pod to test the cluster.</p>
+	<pre class="hljs"><code><div>kubectl run nginx --/materials/image=nginx --port=80
+</div></code></pre>
+	<p>check the status of the pod.</p>
+	<pre class="hljs"><code><div>kubectl get pods -o wide
+</div></code></pre>
+	<p><img src="/materials/image-3.png" alt="alt text"></p>
+	<h3 id="final-architecture-of-the-cluster">Final architecture of the cluster</h3>
+	<pre><code class="language-mermaid"><div class="mermaid">graph TD
+    subgraph "Master Node"
+        ControlPlane[Control Plane<br/>API Server, etcd, Scheduler]
+        CiliumMaster[Cilium Agent]
+    end
+    
+    subgraph "Worker Node"
+        Kubelet[Kubelet]
+        CiliumWorker[Cilium Agent]
+    end
+    
+    subgraph "Cilium CNI"
+        CiliumOperator[Cilium Operator]
+        PodNetwork[Pod Network<br/>10.0.0.0/16]
+    end
+    
+    ControlPlane --> Kubelet
+    CiliumOperator --> PodNetwork
+    CiliumMaster --> PodNetwork
+    CiliumWorker --> PodNetwork
+    CiliumMaster -.-> CiliumWorker
+    
+    
+    class ControlPlane,CiliumMaster master
+    class Kubelet,CiliumWorker worker
+    class CiliumOperator,PodNetwork cilium
+</div></code></pre>
+
+</body>
+
+</html>

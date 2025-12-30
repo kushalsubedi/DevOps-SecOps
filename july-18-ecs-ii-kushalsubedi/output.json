@@ -1,0 +1,1 @@
+{"errorMessage": "'TopicArn'", "errorType": "KeyError", "requestId": "cd2c7bab-4c24-4f4f-bfd9-9aa3853369da", "stackTrace": ["  File \"/var/task/lambda_function.py\", line 43, in lambda_handler\n    \"text\": f\"{FOOTER_ICON} *SNS Source:* `{record['Sns']['TopicArn']}`\",\n"]}

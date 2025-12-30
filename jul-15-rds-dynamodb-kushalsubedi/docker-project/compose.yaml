@@ -1,0 +1,15 @@
+services:
+  backend1:
+    image: kushalsubedi/backend1:${BACKEND1_VERSION:-latest}
+    env_file: ./backend1/.env
+    ports:
+      - "3000:3000"
+  backend2:
+    image: kushalsubedi/backend2:${BACKEND2_VERSION:-latest}
+    env_file: ./backend2/.env
+    ports:
+      - "3001:3001"
+  frontend:
+    image: kushalsubedi/frontend-app:latest
+    ports:
+      - "80:80"

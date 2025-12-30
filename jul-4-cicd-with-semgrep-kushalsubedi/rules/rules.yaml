@@ -1,0 +1,206 @@
+rules:
+
+- id: sqli-non-sanitized
+  mode: taint
+  pattern-sources:
+    - pattern: $_GET
+    - pattern: $_POST
+    - pattern: $_REQUEST
+  pattern-sinks:
+    - pattern: mysqli_query($CONN, $QUERY)
+  pattern-sanitizers:
+    - pattern: mysqli_real_escape_string($CONN, $QUERY)
+    - pattern: $CONN->real_escape_string($QUERY)
+  message: "Possible SQL Injection: user input passed to mysqli_query without sanitization."
+  severity: ERROR
+  languages: [php]
+
+- id: sqli-prepared-statement
+  mode: taint
+  pattern-sources:
+    - pattern: $_GET
+    - pattern: $_POST
+    - pattern: $_REQUEST
+  pattern-sinks:
+    - pattern: $DB->query($SQL)
+  pattern-sanitizers:
+    - pattern: $DB->prepare($SQL)
+  message: "possible SQL Injection: use prepared statements instead of PDO::query."
+  severity: ERROR
+  languages: [php]
+
+- id: xss
+  mode: taint
+  pattern-sources:
+    - pattern: $_GET
+    - pattern: $_POST
+  pattern-sinks:
+    - pattern: echo $VAL
+  pattern-sanitizers:
+    - pattern: htmlspecialchars($VAL)
+    - pattern: htmlentities($VAL)
+  message: "Possible reflected XSS: user input echoed without escaping."
+  severity: ERROR
+  languages: [php]
+
+- id: xss-print
+  mode: taint
+  pattern-sources:
+    - pattern: $_GET
+    - pattern: $_POST
+  pattern-sinks:
+    - pattern: print $VAL
+  pattern-sanitizers:
+    - pattern: htmlspecialchars($VAL)
+    - pattern: htmlentities($VAL)
+  message: "possibl XSS., user input printed without escaping."
+  severity: ERROR
+  languages: [php]
+
+- id: cmd-injection
+  mode: taint
+  pattern-sources:
+    - pattern: $_GET
+    - pattern: $_POST
+    - pattern: $_REQUEST
+  pattern-sinks:
+    - pattern: shell_exec($CMD)
+    - pattern: exec($CMD)
+    - pattern: system($CMD)
+  pattern-sanitizers:
+    - pattern: escapeshellarg($CMD)
+  message: "Possible command injection, exec command used found"
+  severity: ERROR
+  languages: [php]
+
+
+- id: exec-use
+  languages: [php]
+  severity: WARNING
+  message: "found some dangerous function which could lead to command injection."
+  impact: HIGH
+  patterns:
+    - pattern: $FUNC(...);
+    - pattern-not: $FUNC('...', ...);
+    - metavariable-regex:
+        metavariable: $FUNC
+        regex: exec|passthru|proc_open|popen|shell_exec|system|pcntl_exec
+
+- id: lfi
+  mode: taint
+  pattern-sources:
+    - pattern: $_GET
+    - pattern: $_POST
+  pattern-sinks:
+    - pattern: include($FILE)
+    - pattern: require($FILE)
+  pattern-sanitizers:
+    - pattern: basename($FILE)
+  message: "might be (LFI): user input used in include/require without sanitization."
+  severity: ERROR
+  languages: [php]
+
+- id: insecure-unserialize
+  mode: taint
+  pattern-sources:
+    - pattern: $_POST
+    - pattern: $_GET
+  pattern-sinks:
+    - pattern: unserialize($DATA)
+  message: "user input passed to unserialize() this should be serialized."
+  severity: ERROR
+  languages: [php]
+
+- id: ssrf
+  mode: taint
+  pattern-sources:
+    - pattern: $_GET
+    - pattern: $_POST
+  pattern-sinks:
+    - pattern: file_get_contents($URL)
+  message: "Possible SSRF: user input passed to file_get_contents."
+  severity: ERROR
+  languages: [php]
+
+- id: open-redirect
+  mode: taint
+  pattern-sources:
+    - pattern: $_GET
+    - pattern: $_POST
+  pattern-sinks:
+    - pattern: 'header("Location: " . $URL)'
+  message: "unvalidated user input in Location header, may lead to open redirect"
+  severity: ERROR
+  languages: [php]
+
+- id: session-fixation
+  mode: taint
+  pattern-sources:
+    - pattern: $_GET["sid"]
+  pattern-sinks:
+    - pattern: session_id($ID)
+  message: "session_id set from user-controlled GET parameter."
+  severity: ERROR
+  languages: [php]
+
+- id: weak-password-compare
+  patterns:
+    - pattern: if ($PASS1 == $_POST["password"]) ...
+    - pattern: if ($_POST["password"] == $PASS2) ...
+  message: "RISKYYY ! plain password comparison: use password_hash() and password_verify() functions"
+  severity: WARNING
+  languages: [php]
+
+- id: logging-sensitive-data
+  mode: taint
+  pattern-sources:
+    - pattern: $_POST["password"]
+  pattern-sinks:
+    - pattern: error_log($DATA)
+  message: "Avoid logging raw user input like passwords"
+  severity: WARNING
+  languages: [php]
+
+- id: insecure-rng
+  pattern: rand()
+  message: "rand() function is not secure"
+  severity: WARNING
+  languages: [php]
+
+- id: weak-md5
+  pattern: md5($ANY)
+  message: "MD5 is already cracked, consider ssh256"
+  severity: WARNING
+  languages: [php]
+
+- id: insecure-cookie
+  pattern: setcookie($NAME, $VALUE)
+  message: "found cookies that might br vunerable"
+  severity: WARNING
+  languages: [php]
+
+- id: hardcoded-secret
+  pattern: '$SECRET = "$VAL";'
+  message: "Hardcoded secrets found can be risky, change them"
+  severity: WARNING
+  languages: [php]
+
+- id: deprecated-create-function
+  pattern: create_function($ARGS, $CODE)
+  message: "outdated function, look for replacement"
+  severity: WARNING
+  languages: [php]
+
+- id: error-suppression
+  pattern: '@$ANY'
+  message: "use specific error message, donot use @ANY"
+  severity: WARNING
+  languages: [php]
+
+- id: csrf-missing
+  pattern: '<form'
+  message: "provide csrf token in form"
+  severity: WARNING
+  languages: [html]
+
+

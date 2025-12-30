@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>testing prototype</title>
+</head>
+
+<body>
+  <iframe src="http://localhost:8000"> </iframe>
+  <p id="p"> </p>
+  <script>
+    const p = document.getElementById('p')
+    window.addEventListener("message", ev => {
+      console.log(ev.data);
+      p.innerHTML += "" + ev.data;
+
+    });
+
+
+
+  </script>
+
+</body>
+
+</html>

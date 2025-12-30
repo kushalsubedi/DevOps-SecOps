@@ -1,0 +1,87 @@
+secrets:
+  db_secrets:
+    file: ./db_secrets.txt
+services:
+  frontend:
+    image: kushalsubedi/node-frontend:${FE_VERSION:-v0.0.2}
+    container_name: frontend_container
+    profiles: [ "dev" ]
+    ports:
+      - ${FE_PORT:-8000}:80
+    networks:
+      - fellow_bridge
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost/" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: on-failure
+    mem_limit: 215m
+    cpus: 0.5
+
+  users_be:
+    image: kushalsubedi/node-be:${USER_BE_VERSION:-v0.0.2}
+    container_name: user_be_container
+    ports:
+      - ${USER_BE_PORT:-3000}:3000
+    networks:
+      - fellow_bridge
+    depends_on:
+      - db
+    healthcheck:
+      test: [ "CMD", "curl", "-fi", "http://localhost:3000/api/users/" ]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    restart: on-failure
+    mem_limit: 512m
+    cpus: 1
+
+  blogs_be:
+    image: kushalsubedi/node-be2:${BLOGS_BE_VERSION:-v0.0.2}
+    container_name: blogs_be_container
+    ports:
+      - ${BLOGS_BE_PORT:-3001}:3001
+    networks:
+      - fellow_bridge
+    depends_on:
+      - db
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:3001/api/blogs/" ]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    restart: on-failure
+    mem_limit: 512m
+    cpus: 1
+  db:
+    image: postgres:${DB_VERSION:-16}
+    restart: unless-stopped
+    container_name: postgres_db
+    ports:
+      - ${DB_PORT:-5432}:5432
+    networks:
+      - fellow_bridge
+    # secrets:
+    #   - db_secrets
+    env_file:
+      - ./.env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  dozzle:
+    image: amir20/dozzle:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - ${DOZZLE_PORT:-8888}:8080
+    environment:
+      - DOZZLE_ENABLE_ACTIONS=${DOZZLE_ENABLE_ACTIONS:-true}
+      - DOZZLE_ENABLE_SHELL=${DOZZLE_ENABLE_SHELL:-true}
+    networks:
+      - fellow_bridge
+
+networks:
+  fellow_bridge:
+    driver: bridge
+volumes:
+  db_data:

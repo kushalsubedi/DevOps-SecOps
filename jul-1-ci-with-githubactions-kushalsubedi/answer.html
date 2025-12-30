@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>answer.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="github-actions-cicd-pipeline">Github Actions CI/CD Pipeline</h2>
+<h2 id="github-action-pipeline-allows-us-to-automate-the-process-of-building-testing-and-deploying-our-applications-in-this-case-we-will-create-a-pipeline-that-builds-and-pushes-docker-images-to-dockerhub-for-our-fellowship-project">Github action pipeline allows us to automate the process of building, testing, and deploying our applications. In this case, we will create a pipeline that builds and pushes Docker images to DockerHub for our fellowship project.</h2>
+<h2 id="class-work-task">Class Work Task</h2>
+<p><strong>Create two branches: main and test This workflow should only be triggered when you push your code to the test branch</strong></p>
+<p>In this task i have created 2 workflow files 1 for the <code>main</code> branch and another for the <code>dev</code> branch. The <code>main</code> branch workflow is triggered on push events to the <code>main</code> branch, and the <code>dev</code> branch workflow is triggered on push events to the <code>dev</code> branch.
+<img src="./materials/mainpr.png" alt="alt text">
+<img src="./materials/dev.png" alt="alt text">
+sincei have 2 pipelines the merge conflict resolution can be done solely in <code>dev</code> branch if it have any merge conflicts. and then we can create a pull request to the main branch</p>
+<h2 id="github-brabching-strategy">Github brabching strategy</h2>
+<p>Github branching strategy is a way to manage the development process. We have created a branching strategy that includes two main branches: <code>dev</code> and <code>main</code>. The <code>dev</code> branch is used for development, each developer will create a feature branch from the <code>dev</code> branch, and after completing the feature the feature branch will be merged into the <code>dev</code> branch. The <code>main</code> is used for production-ready code.
+I have used a reference of git flow branching strategy to create this branching strategy. <a href="https://www.atlassian.com/git/tutorials/comparing/git-flow-branching-strategy">Reference</a></p>
+<p><img src="./materials/git-flow.png" alt="alt text"></p>
+<h2 id="q1-steps-to-create-the-pipeline">Q1 Steps to Create the Pipeline</h2>
+<ol>
+<li><strong>Create a GitHub Repository</strong>: Start by creating a new repository on GitHub for your fellowship project.
+<img src="./materials/repo.png" alt="alt text"></li>
+<li><strong>Set Up DockerHub</strong>: Create a DockerHub account and add a repository for your project.</li>
+<li><strong>Create GitHub Actions Workflow</strong>: In your repository, create a <code>.github/workflows</code> directory and add a YAML file for your workflow, e.g., <code>ci.yaml</code>.</li>
+<li><strong>Define the Workflow</strong>: In the YAML file, define the workflow to build and push Docker images. Below is an example of how the workflow might look:</li>
+</ol>
+<pre class="hljs"><code><div><span class="hljs-attr">name:</span> <span class="hljs-string">CI/CD</span> <span class="hljs-bullet">-</span> <span class="hljs-string">Docker</span> <span class="hljs-string">Build</span> <span class="hljs-string">&amp;</span> <span class="hljs-string">Push</span>
+
+<span class="hljs-attr">on:</span>
+  <span class="hljs-attr">push:</span>
+    <span class="hljs-attr">branches:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">main</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">dev</span>
+  <span class="hljs-attr">pull_request:</span>
+    <span class="hljs-attr">branches:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">dev</span>
+
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">test-and-validate:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Checkout</span> <span class="hljs-string">code</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v4</span>
+        <span class="hljs-attr">with:</span>
+            <span class="hljs-attr">fetch-depth:</span> <span class="hljs-number">0</span>  <span class="hljs-comment"># Fetch all history for commit validation</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Setup</span> <span class="hljs-string">Node.js</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/setup-node@v4</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">node-version:</span> <span class="hljs-string">'18'</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Install</span> <span class="hljs-string">dependencies</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">yarn</span> <span class="hljs-string">install</span> <span class="hljs-string">--frozen-lockfile</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Run</span> <span class="hljs-string">node</span> <span class="hljs-string">application</span> <span class="hljs-string">tests</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">echo</span> <span class="hljs-string">"test pass for now .... "</span>
+    
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Validate</span> <span class="hljs-string">Conventional</span> <span class="hljs-string">Commit</span> <span class="hljs-string">Messages</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">|
+          set -e
+          BASE_BRANCH="${{ github.base_ref || 'main' }}"
+          echo "Comparing commits from origin/$BASE_BRANCH to HEAD..."
+</span>
+          <span class="hljs-string">CONVENTIONAL_REGEX="^(feat|fix|chore|docs|style|refactor|perf|test|build|ci|revert)(\\([a-z0-9-]+\\))?:</span> <span class="hljs-string">.+"</span>
+
+          <span class="hljs-string">COMMITS=$(git</span> <span class="hljs-string">log</span> <span class="hljs-string">origin/$BASE_BRANCH..HEAD</span> <span class="hljs-string">--pretty=format:"%s")</span>
+          <span class="hljs-string">echo</span> <span class="hljs-string">"$COMMITS"</span> <span class="hljs-string">|</span> <span class="hljs-string">while</span> <span class="hljs-string">IFS=</span> <span class="hljs-string">read</span> <span class="hljs-string">-r</span> <span class="hljs-string">COMMIT;</span> <span class="hljs-string">do</span>
+            <span class="hljs-comment"># Skip merge commits</span>
+            <span class="hljs-string">if</span> <span class="hljs-string">[[</span> <span class="hljs-string">"$COMMIT"</span> <span class="hljs-string">=~</span> <span class="hljs-string">^Merge\</span> <span class="hljs-string">[a-f0-9]{7,}\</span> <span class="hljs-string">into\</span> <span class="hljs-string">[a-f0-9]{7,}$</span> <span class="hljs-string">]];</span> <span class="hljs-string">then</span>
+              <span class="hljs-string">echo</span> <span class="hljs-string">"⚠️ Skipping merge commit: \"$COMMIT\""</span>
+              <span class="hljs-string">continue</span>
+            <span class="hljs-string">fi</span>
+
+            <span class="hljs-string">if</span> <span class="hljs-string">[[</span> <span class="hljs-string">!</span> <span class="hljs-string">"$COMMIT"</span> <span class="hljs-string">=~</span> <span class="hljs-string">$CONVENTIONAL_REGEX</span> <span class="hljs-string">]];</span> <span class="hljs-string">then</span>
+              <span class="hljs-string">echo</span> <span class="hljs-string">"::error ::❌ Non-conforming commit: \"$COMMIT\""</span>
+              <span class="hljs-string">exit</span> <span class="hljs-number">1</span>
+            <span class="hljs-string">else</span>
+              <span class="hljs-string">echo</span> <span class="hljs-string">"✅ $COMMIT"</span>
+            <span class="hljs-string">fi</span>
+          <span class="hljs-string">done</span>
+
+          <span class="hljs-string">echo</span> <span class="hljs-string">"✅ All commit messages follow Conventional Commits."</span>
+        
+
+  <span class="hljs-attr">docker-build-and-push:</span>
+    <span class="hljs-attr">needs:</span> <span class="hljs-string">test-and-validate</span>
+    <span class="hljs-attr">if:</span> <span class="hljs-string">github.event_name</span> <span class="hljs-string">==</span> <span class="hljs-string">'push'</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Checkout</span> <span class="hljs-string">code</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v4</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Set</span> <span class="hljs-string">up</span> <span class="hljs-string">Docker</span> <span class="hljs-string">Buildx</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">docker/setup-buildx-action@v3</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Log</span> <span class="hljs-string">in</span> <span class="hljs-string">to</span> <span class="hljs-string">DockerHub</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">docker/login-action@v3</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">username:</span> <span class="hljs-string">${{</span> <span class="hljs-string">secrets.DOCKER_HUB_USERNAME</span> <span class="hljs-string">}}</span>
+          <span class="hljs-attr">password:</span> <span class="hljs-string">${{</span> <span class="hljs-string">secrets.DOCKER_HUB_PAT</span> <span class="hljs-string">}}</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Get</span> <span class="hljs-string">short</span> <span class="hljs-string">SHA</span>
+        <span class="hljs-attr">id:</span> <span class="hljs-string">vars</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">echo</span> <span class="hljs-string">"sha3=$(echo $GITHUB_SHA | cut -c1-3)"</span> <span class="hljs-string">&gt;&gt;</span> <span class="hljs-string">$GITHUB_OUTPUT</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Set</span> <span class="hljs-string">environment</span> <span class="hljs-string">name</span>
+        <span class="hljs-attr">id:</span> <span class="hljs-string">envname</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">|
+          if [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
+            echo "env=production" &gt;&gt; $GITHUB_OUTPUT
+          else
+            echo "env=development" &gt;&gt; $GITHUB_OUTPUT
+          fi
+</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Applying</span> <span class="hljs-string">Docker</span> <span class="hljs-string">tags</span>
+        <span class="hljs-attr">id:</span> <span class="hljs-string">tags</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">|
+          if [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
+            echo "tag=prodv${{ steps.vars.outputs.sha3 }}" &gt;&gt; $GITHUB_OUTPUT
+          else
+            echo "tag=dev${{ steps.vars.outputs.sha3 }}" &gt;&gt; $GITHUB_OUTPUT
+          fi
+</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Print</span> <span class="hljs-string">Environment</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">echo</span> <span class="hljs-string">"Using environment $ENVIRONMENT"</span>
+        <span class="hljs-attr">env:</span>
+          <span class="hljs-attr">ENVIRONMENT:</span> <span class="hljs-string">${{</span> <span class="hljs-string">steps.envname.outputs.env</span> <span class="hljs-string">}}</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Build</span> <span class="hljs-string">and</span> <span class="hljs-string">push</span> <span class="hljs-string">Docker</span> <span class="hljs-string">image</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">docker/build-push-action@v5</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">context:</span> <span class="hljs-string">.</span>
+          <span class="hljs-attr">push:</span> <span class="hljs-literal">true</span>
+          <span class="hljs-attr">tags:</span> <span class="hljs-string">${{</span> <span class="hljs-string">secrets.DOCKER_HUB_USERNAME</span> <span class="hljs-string">}}/backend2:${{</span> <span class="hljs-string">steps.tags.outputs.tag</span> <span class="hljs-string">}}</span>
+
+
+</div></code></pre>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart TD
+    A[Push to main/dev branch/pr to dev ] --> B[Test and Validate Job]
+    B --> C{Is it a push event?}
+    C -- Yes --> D[Docker Build and Push Job]
+    C -- No --> E[Skip Docker Build and run test Job]
+ 
+</div></code></pre>
+<p>I have followed the above strategy because we often run test-and-validate state in every PR and push, so i didn't add any conditions to for test and verify step but i add a condition to docker build and push job.</p>
+<h2 id="above-pipeline-is-used-to-build-and-push-docker-image-to-dockerhub-for-the-backend-project">Above pipeline is used to build and push docker image to Dockerhub for the backend project</h2>
+<p><strong>Steps mentioned in the pipeline:</strong></p>
+<ul>
+<li>
+<p>The pipeline is triggered on push events to the <code>main</code> and <code>dev</code> branches,
+and on pull requests to the <code>dev</code> branch.</p>
+</li>
+<li>
+<p>The <code>test-and-validate</code> job checks out the code, sets up Node.js,
+installs dependencies, runs tests, and checks for conventional commit messages.
+For conventional commit checks i have used the <code>webiny/action-conventional-commits</code> action. <a href="https://github.com/webiny/action-conventional-commits">Reference</a></p>
+<ul>
+<li>The <code>Conventional Comit test</code> kept failing due to ,y previous merge conflict resolution commit and the merge hash so i had to use the bash script to skip the merge commits and check only the commit messages.</li>
+</ul>
+</li>
+</ul>
+<pre class="hljs"><code><div>    - name: Validate Conventional Commit Messages
+        run: |
+          <span class="hljs-built_in">set</span> -e
+          BASE_BRANCH=<span class="hljs-string">"<span class="hljs-variable">${{ github.base_ref || 'main' }</span>}"</span>
+          <span class="hljs-built_in">echo</span> <span class="hljs-string">"Comparing commits from origin/<span class="hljs-variable">$BASE_BRANCH</span> to HEAD..."</span>
+
+          CONVENTIONAL_REGEX=<span class="hljs-string">"^(feat|fix|chore|docs|style|refactor|perf|test|build|ci|revert)(\\([a-z0-9-]+\\))?: .+"</span>
+            <span class="hljs-comment"># use regex pattern to match conventional commit messages</span>
+          COMMITS=$(git <span class="hljs-built_in">log</span> origin/<span class="hljs-variable">$BASE_BRANCH</span>..HEAD --pretty=format:<span class="hljs-string">"%s"</span>)
+          <span class="hljs-built_in">echo</span> <span class="hljs-string">"<span class="hljs-variable">$COMMITS</span>"</span> | <span class="hljs-keyword">while</span> IFS= <span class="hljs-built_in">read</span> -r COMMIT; <span class="hljs-keyword">do</span>
+            <span class="hljs-comment"># Skip merge commits because they often contain merge hashes</span>
+            <span class="hljs-comment"># and do not follow conventional commit format.</span>
+            <span class="hljs-keyword">if</span> [[ <span class="hljs-string">"<span class="hljs-variable">$COMMIT</span>"</span> =~ ^Merge\ [a-f0-9]{7,}\ into\ [a-f0-9]{7,}$ ]]; <span class="hljs-keyword">then</span>
+              <span class="hljs-built_in">echo</span> <span class="hljs-string">"⚠️ Skipping merge commit: \"<span class="hljs-variable">$COMMIT</span>\""</span>
+              <span class="hljs-built_in">continue</span>
+            <span class="hljs-keyword">fi</span>
+        
+            <span class="hljs-comment"># Check if the commit message matches the conventional commit regex</span>
+            <span class="hljs-comment"># If it does not match, print an error message and exit with a non-zero status</span>
+            <span class="hljs-comment"># If it matches, print a success message</span>
+            <span class="hljs-keyword">if</span> [[ ! <span class="hljs-string">"<span class="hljs-variable">$COMMIT</span>"</span> =~ <span class="hljs-variable">$CONVENTIONAL_REGEX</span> ]]; <span class="hljs-keyword">then</span>
+              <span class="hljs-built_in">echo</span> <span class="hljs-string">"::error ::❌ Non-conforming commit: \"<span class="hljs-variable">$COMMIT</span>\""</span>
+              <span class="hljs-built_in">exit</span> 1
+            <span class="hljs-keyword">else</span>
+              <span class="hljs-built_in">echo</span> <span class="hljs-string">"✅ <span class="hljs-variable">$COMMIT</span>"</span>
+            <span class="hljs-keyword">fi</span>
+          <span class="hljs-keyword">done</span>
+
+          <span class="hljs-built_in">echo</span> <span class="hljs-string">"✅ All commit messages follow Conventional Commits."</span>
+</div></code></pre>
+<h2 id="failing-the-pipeline-with-invalid-commit-message">Failing the pipeline with invalid commit message</h2>
+<p><img src="./materials/commit.png" alt="alt text"></p>
+<ul>
+<li>We can look at our pipeline logs and see that the <code>test-and-validate</code> job has failed due to an invalid commit message.<img src="./materials/badcomit.png" alt="alt text">
+<img src="./materials/failedsummary.png" alt="alt text"></li>
+</ul>
+<h2 id="passing-the-pipeline-with-valid-commit-message">passing the pipeline with valid commit message</h2>
+<p><img src="./materials/passingcommit.png" alt="alt text"></p>
+<h2 id="the-build-process">The Build process</h2>
+<ul>
+<li>
+<p>The <code>docker-build-and-push</code> job runs after the <code>test-and-validate</code> job,
+but only if the event is a push (not a pull request). Because we might not want to build the docker image on every pull requests. this also helps to prevent unnecessary builds and pushes to DockerHub when working on feature branches.
+<img src="./materials/only-on-push.png" alt="alt text"></p>
+</li>
+<li>
+<p>The build and push job checks out the code, sets up Docker Buildx, logs in to DockerHub using secrets stored in GitHub, In this case i have stored my secrets in Github action secrets.
+<img src="./materials/secrets.png" alt="alt text"></p>
+<ul>
+<li>To add your secrets go to your repository settings then click on <code>Secrets and variables</code> and then <code>Actions</code>. and add your secrets there.</li>
+</ul>
+</li>
+<li>
+<p>The get short SHA step extracts the first three characters of the commit SHA and sets it as output variable <code>sha3</code>. This will be used for tagging the Docker image. to make unique tags
+<img src="./materials/Print.png" alt="alt text">
+In this case it is printing 4 characters because their might be a commit with the same first 3 characters.</p>
+</li>
+<li>
+<p>The set environment name step determines whether the build is for production or development based on the branch name.This prints out the environment name as <code>production</code> for the <code>main</code> branch and <code>development</code> for the <code>dev</code> branch.</p>
+</li>
+<li>
+<p>The applying Docker tags step sets the Docker image tag based on the branch name. For production builds, it uses the format <code>prodv&lt;short_sha&gt;</code>, and for development builds, it uses <code>dev&lt;short_sha&gt;</code>.</p>
+</li>
+<li>
+<p>The build and push step builds the Docker image and pushes it to DockerHub</p>
+</li>
+</ul>
+<hr>
+<h2 id="running-pipeline-in-pr-from-feature-to-dev-branch">Running pipeline in PR from feature to dev branch</h2>
+<p><strong>steps</strong></p>
+<ol>
+<li>Create a dev branch from main branch</li>
+<li>Create a <code>feature</code> branch from dev branch, with naming convention <code>feature/&lt;feature-name&gt;</code></li>
+<li>Make changes in the <code>feature</code> branch and commit them.</li>
+<li>Push the <code>feature</code> branch to the remote repository.</li>
+<li>Create a pull request from the feature branch to the <code>dev</code> branch.</li>
+</ol>
+<p>After creating the pull request you will see that the pipeline has triggered and the <code>test-and-validate</code> job is running. This job will run the test cases and check for conventional commit messages. If the tests pass and the commit messages are valid, the pull request can be merged into the <code>dev</code> branch.
+<img src="/materials/1.png" alt="alt text">
+Skipping the Build process in PR
+<img src="/materials/2.png" alt="alt text">
+<img src="./materials/3.png" alt="alt text"></p>
+<p>Since our test-and-validate job has passed, we can merge the pull request into the <code>dev</code> branch. Adter merging the pull request, the <code>docker-build-and-push</code> job will be triggered automatically. This job will build and push the Docker image to DockerHub with the appropriate tag based on the branch name.
+Running Build process after merge and on succes of job 1
+<img src="./materials/4.png" alt="alt text"></p>
+<ul>
+<li>Check your Docker Hub repository to see the newly pushed image with the tag <code>dev&lt;short_sha&gt;</code>.
+<img src="./materials/5.png" alt="alt text"></li>
+</ul>
+<hr>
+<h2 id="pushing-into-main-branch">pushing into main branch</h2>
+<p>To push the changes into the <code>main</code> branch, follow these steps:</p>
+<ol>
+<li>Create a pull request from the <code>dev</code> branch to the <code>main</code> branch.</li>
+<li>After the pull request is created, the <code>test-and-validate</code> job will run again to ensure that the code is still valid.</li>
+<li>If the tests pass, the pull request can be merged into the <code>main</code> branch</li>
+<li>After merging the pull request, the <code>docker-build-and-push</code> job will be triggered automatically.
+<img src="./materials/dev-to-main.png" alt="alt text">
+<strong>Running Pipeline</strong>
+<img src="./materials/dev-to-main-running.png" alt="alt text">
+<strong>Both jobs are passed</strong>
+<img src="./materials/passed.png" alt="alt text"></li>
+</ol>
+<ul>
+<li>Now you can check your Docker Hub repository to see the newly pushed image with the tag <code>prodv&lt;short_sha&gt;</code>.
+<img src="./materials/imageindockerhub.png" alt="alt text"></li>
+</ul>
+<h2 id="using-semantic-versioning-for-production-builds">using Semantic versioning for production builds</h2>
+<p>semantic versioning is a pattern for versioning projects that uses three major components: major, minor, and patch. The format is <code>MAJOR.MINOR.PATCH</code>.</p>
+<ul>
+<li>In the above pipeline, we can use semantic versioning for production builds by modifying the <code>applying Docker tags</code> step.
+<img src="./materials/semvar.png" alt="alt text">
+<img src="./materials/sem-var.png" alt="alt text"></li>
+</ul>
+<hr>
+<h2 id="frontend-pipeline">Frontend pipeline</h2>
+<ul>
+<li>The frontend pipeline is similar to the backend pipeline, but it uses React instead of Node.js</li>
+</ul>
+<p><a href="./code/fe.yaml">Reference to Frontend pipeline </a></p>
+<h2 id="github-repo">Github repo</h2>
+<p><a href="https://github.com/kushalsubedi/backend2">Backend</a><br>
+<a href="https://github.com/kushalsubedi/frontend">Frontend</a></p>
+
+</body>
+</html>

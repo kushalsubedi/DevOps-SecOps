@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-env
+data:
+  VITE_CLERK_PUBLISHABLE_KEY: pk_test_bWFzdGVyLWFpcmVkYWxlLTU4LmNsZXJrLmFjY291bnRzLmRldiQ
+  VITE_BACKEND1_BASE_URL: http://blog.local
+  VITE_BACKEND2_BASE_URL: http://blog.local

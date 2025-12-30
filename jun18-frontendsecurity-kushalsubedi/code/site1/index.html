@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <button id="btn" type="button"> Post message to site 2 </button>
+  <script>
+    const btnSendMessage = document.querySelector("#btn");
+    btnSendMessage.addEventListener("click", () => {
+      window.parent.postMessage(`<img src="x" onerror="alert('this is also vulnerable')">`, "http://localhost:8001");
+
+    });
+  </script>
+
+</body>
+
+</html>

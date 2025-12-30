@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Answers.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="aws-security-lab">Aws Security Lab</h2>
+<p>Aws security lab is a aws provided service that helps you to learn about security in aws. It provides a set of labs that you can use to learn about different security topics in aws. The labs are designed to be hands-on and interactive, so you can learn by doing.</p>
+<p><img src="/materials/image.png" alt="alt text">
+Their are different labs available in the aws security lab, such as:
+<strong>operational Excellence</strong>, <strong>security</strong>, <strong>reliability</strong>, <strong>performance efficiency</strong>, and <strong>cost optimization</strong>. Each lab has a set of tasks that you can complete to learn about the topic.</p>
+<h2 id="how-to-use-aws-security-lab">How to use Aws Security Lab</h2>
+<ol>
+<li>Go to the <a href="https://securitylab.aws/">Aws Security Lab</a> website.</li>
+<li>Sign in with your AWS account.</li>
+<li>Select a lab from the list of available labs.</li>
+<li>Follow the instructions in the lab to complete the tasks.</li>
+</ol>
+<h2 id="guardduty">GuardDuty</h2>
+<p>GuardDuty is a threat detection service that continuously monitors for malicious activity and unauthorized behavior to protect your
+<strong>Using Guardduty</strong>:
+you can list detectors by using the following command:</p>
+<pre class="hljs"><code><div>aws guardduty list-detectors
+</div></code></pre>
+<p>To generate sample findings, you can use the following command:</p>
+<pre class="hljs"><code><div>aws guardduty list-findings --detector-id &lt;detector-id&gt;
+</div></code></pre>
+<p>using the command you can list the findings:
+that will give you a list of findingids, you can use the following command to get the details of a specific finding:</p>
+<pre class="hljs"><code><div>aws guardduty get-findings --detector-id &lt;detector-id&gt; --finding-id &lt;finding-id&gt;
+</div></code></pre>
+<p><img src="/materials/image-1.png" alt="alt text"></p>
+<p>I have choose a rendom findingid to explain the details of the finding:</p>
+<pre class="hljs"><code><div>aws guardduty get-findings --detector-id a8cc1d55767e17ab87a7aef3c5f06936 --finding-id 22cc1dde97a708ac091f5926833f7582
+</div></code></pre>
+<p><img src="/materials/image-2.png" alt="alt text"></p>
+<ol>
+<li>
+<p><strong>Finding ID:</strong> <code>22cc1dde97a708ac091f5926833f7582</code></p>
+</li>
+<li>
+<p><strong>Detector ID:</strong> <code>a8cc1d55767e17ab87a7aef3c5f06936</code></p>
+</li>
+<li>
+<p><strong>Severity:</strong> <strong>8.0</strong> (High severity — immediate attention needed).</p>
+</li>
+<li>
+<p><strong>Finding Type:</strong> <code>Policy:S3/BucketAnonymousAccessGranted</code> — This indicates an S3 bucket was made publicly accessible to <strong>anonymous (unauthenticated) users</strong>.</p>
+</li>
+<li>
+<p><strong>Finding Created At:</strong> <code>2025-07-24T09:21:50.926Z</code>.</p>
+</li>
+<li>
+<p><strong>Affected Bucket:</strong> <code>samikshapaudel.devsecops.prajeshpradhan.com.np</code> (in <strong>us-east-1</strong> region).</p>
+</li>
+<li>
+<p><strong>Action Performed:</strong> <code>PutBucketPolicy</code> — The bucket policy was modified to grant <strong>public read access</strong>.</p>
+</li>
+<li>
+<p><strong>Who Made the Change:</strong> IAM User <code>samikshapaudel</code> using <strong>Access Key ID</strong> <code>AKIA2HJQR2FQ2FZUCG3V</code>.</p>
+</li>
+<li>
+<p><strong>Source Location:</strong> Kathmandu, Nepal (<code>182.93.83.51</code>), ISP: Subisu Cablenet Pvt Ltd.</p>
+</li>
+<li>
+<p><strong>Caller Type:</strong> Remote IP (outside AWS infrastructure).</p>
+</li>
+<li>
+<p><strong>Public Read Access:</strong> <strong>Allowed</strong> via bucket policy (Anyone on the internet can read objects).</p>
+</li>
+<li>
+<p><strong>Public Write Access:</strong> Not allowed.</p>
+</li>
+<li>
+<p><strong>S3 Block Public Access Settings:</strong> <strong>Disabled</strong> — meaning AWS account and bucket-level &quot;Block Public Access&quot; protections were turned off (<code>BlockPublicPolicy: false</code>, <code>BlockPublicAcls: false</code>).</p>
+</li>
+</ol>
+<h2 id="second-report">Second report</h2>
+<p><img src="/materials/image-3.png" alt="alt text"></p>
+<ul>
+<li>
+<p><strong>Finding ID:</strong> f6514b58f1014b0583e061d806307088</p>
+</li>
+<li>
+<p><strong>Title:</strong> A resource of type EKSCluster has attempted a defense evasion technique using Ptrace.</p>
+</li>
+<li>
+<p><strong>Description:</strong> Process <code>GeneratedFindingProcessName</code> in <code>GeneratedFindingEKSClusterName</code> has attempted an anti-debugging technique using <code>Ptrace</code>.</p>
+</li>
+<li>
+<p><strong>Type:</strong> DefenseEvasion:Runtime/PtraceAntiDebugging</p>
+</li>
+<li>
+<p><strong>Severity:</strong> 2.0 (Low)</p>
+</li>
+<li>
+<p><strong>Status:</strong> Archived</p>
+</li>
+<li>
+<p><strong>Created At:</strong> 2025-07-24T04:28:58.809Z</p>
+</li>
+<li>
+<p><strong>Last Updated:</strong> 2025-07-27T12:47:31.552Z</p>
+</li>
+<li>
+<p><strong>&quot;VpcId</strong>: vpc-generatedvpcid1
+<strong>Network Interfaces &amp; IPs:</strong></p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Network Interface ID</th>
+<th>Private IP</th>
+<th>Public IP</th>
+<th>Subnet ID</th>
+<th>VPC ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eni-abcdef00</td>
+<td>10.0.0.1</td>
+<td>198.51.100.1</td>
+<td>GeneratedFindingSubnetId1</td>
+<td>vpc-generatedvpcid1</td>
+</tr>
+<tr>
+<td>eni-abcdef01</td>
+<td>10.0.0.2</td>
+<td>198.51.100.2</td>
+<td>GeneratedFindingSubnetId2</td>
+<td>vpc-generatedvpcid2</td>
+</tr>
+<tr>
+<td>eni-abcdef02</td>
+<td>10.0.0.3</td>
+<td>198.51.100.3</td>
+<td>GeneratedFindingSubnetId3</td>
+<td>vpc-generatedvpcid3</td>
+</tr>
+<tr>
+<td>eni-abcdef03</td>
+<td>10.0.0.4</td>
+<td>198.51.100.4</td>
+<td>GeneratedFindingSubnetId4</td>
+<td>vpc-generatedvpcid4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Security Groups:</strong></p>
+<ul>
+<li>GeneratedFindingSecurityGroupName1 (GeneratedFindingSecurityId1)</li>
+<li>GeneratedFindingSecurityGroupName2 (GeneratedFindingSecurityId2)</li>
+<li>GeneratedFindingSecurityGroupName3 (GeneratedFindingSecurityId3)</li>
+<li>GeneratedFindingSecurityGroupName4 (GeneratedFindingSecurityId4)</li>
+<li></li>
+</ul>
+<h2 id="inspector">Inspector</h2>
+<p>aws inspector is a service that help us to find vulnerabilities in our aws resources. It provides a set of rules that we can use to scan your resources for vulnerabilities. The rules are based on the Common Vulnerabilities and Exposures (CVE) database, which is a publicly available database of known vulnerabilities.</p>
+<p><img src="/materials/image-4.png" alt="alt text">
+<img src="/materials/image-5.png" alt="alt text">
+<img src="/materials/image-6.png" alt="alt text"></p>
+<h2 id="waf">WAF</h2>
+<p>waf is a web application firewall that helps us to protect our web applications from common web exploits that could affect application availability, compromise security, or consume excessive resources. It provides a set of rules that we can use to filter web traffic and block malicious requests.</p>
+<p><strong>Create EC2 instance</strong>:
+host your application on an EC2 instance. You can use the following command to create an EC2 instance:</p>
+<p><img src="/materials/image-7.png" alt="alt text">
+After that create an ALB and attach the EC2 instance to the ALB. You can use the following command to create an ALB:</p>
+<p><strong>Creating WAF</strong>:
+GO to the WAF console and create a new WAF for ALB.</p>
+<p>choose the 'aws managed rule groups' and select the 'AWS-AWSManagedRulesCommonRuleSet' rule group. This rule group provides protection against common web exploits such as SQL injection and cross-site scripting (XSS).</p>
+<p><img src="/materials/image-8.png" alt="alt text">
+<img src="/materials/image-12.png" alt="alt text"></p>
+<p><img src="/materials/image-9.png" alt="alt text">
+<img src="/materials/image-10.png" alt="alt text"></p>
+<h2 id="application-after-enabiling-waf">Application after Enabiling WAF</h2>
+<p>i tried to perform sqli attack on the server, before using WAF it was successful, but after enabling WAF it was blocked.
+<img src="/materials/image-11.png" alt="alt text"></p>
+
+</body>
+</html>

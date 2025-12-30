@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>answer.md</title>
+	<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+	<style>
+		/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+		/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+		body {
+			font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+			font-size: var(--vscode-markdown-font-size, 14px);
+			padding: 0 26px;
+			line-height: var(--vscode-markdown-line-height, 22px);
+			word-wrap: break-word;
+		}
+
+		#code-csp-warning {
+			position: fixed;
+			top: 0;
+			right: 0;
+			color: white;
+			margin: 16px;
+			text-align: center;
+			font-size: 12px;
+			font-family: sans-serif;
+			background-color: #444444;
+			cursor: pointer;
+			padding: 6px;
+			box-shadow: 1px 1px 1px rgba(0, 0, 0, .25);
+		}
+
+		#code-csp-warning:hover {
+			text-decoration: none;
+			background-color: #007acc;
+			box-shadow: 2px 2px 2px rgba(0, 0, 0, .25);
+		}
+
+		body.scrollBeyondLastLine {
+			margin-bottom: calc(100vh - 22px);
+		}
+
+		body.showEditorSelection .code-line {
+			position: relative;
+		}
+
+		body.showEditorSelection .code-active-line:before,
+		body.showEditorSelection .code-line:hover:before {
+			content: "";
+			display: block;
+			position: absolute;
+			top: 0;
+			left: -12px;
+			height: 100%;
+		}
+
+		body.showEditorSelection li.code-active-line:before,
+		body.showEditorSelection li.code-line:hover:before {
+			left: -30px;
+		}
+
+		.vscode-light.showEditorSelection .code-active-line:before {
+			border-left: 3px solid rgba(0, 0, 0, 0.15);
+		}
+
+		.vscode-light.showEditorSelection .code-line:hover:before {
+			border-left: 3px solid rgba(0, 0, 0, 0.40);
+		}
+
+		.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+			border-left: none;
+		}
+
+		.vscode-dark.showEditorSelection .code-active-line:before {
+			border-left: 3px solid rgba(255, 255, 255, 0.4);
+		}
+
+		.vscode-dark.showEditorSelection .code-line:hover:before {
+			border-left: 3px solid rgba(255, 255, 255, 0.60);
+		}
+
+		.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+			border-left: none;
+		}
+
+		.vscode-high-contrast.showEditorSelection .code-active-line:before {
+			border-left: 3px solid rgba(255, 160, 0, 0.7);
+		}
+
+		.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+			border-left: 3px solid rgba(255, 160, 0, 1);
+		}
+
+		.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+			border-left: none;
+		}
+
+		img {
+			max-width: 100%;
+			max-height: 100%;
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+		a:hover {
+			text-decoration: underline;
+		}
+
+		a:focus,
+		input:focus,
+		select:focus,
+		textarea:focus {
+			outline: 1px solid -webkit-focus-ring-color;
+			outline-offset: -1px;
+		}
+
+		hr {
+			border: 0;
+			height: 2px;
+			border-bottom: 2px solid;
+		}
+
+		h1 {
+			padding-bottom: 0.3em;
+			line-height: 1.2;
+			border-bottom-width: 1px;
+			border-bottom-style: solid;
+		}
+
+		h1,
+		h2,
+		h3 {
+			font-weight: normal;
+		}
+
+		table {
+			border-collapse: collapse;
+		}
+
+		table>thead>tr>th {
+			text-align: left;
+			border-bottom: 1px solid;
+		}
+
+		table>thead>tr>th,
+		table>thead>tr>td,
+		table>tbody>tr>th,
+		table>tbody>tr>td {
+			padding: 5px 10px;
+		}
+
+		table>tbody>tr+tr>td {
+			border-top: 1px solid;
+		}
+
+		blockquote {
+			margin: 0 7px 0 5px;
+			padding: 0 16px 0 10px;
+			border-left-width: 5px;
+			border-left-style: solid;
+		}
+
+		code {
+			font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+			font-size: 1em;
+			line-height: 1.357em;
+		}
+
+		body.wordWrap pre {
+			white-space: pre-wrap;
+		}
+
+		pre:not(.hljs),
+		pre.hljs code>div {
+			padding: 16px;
+			border-radius: 3px;
+			overflow: auto;
+		}
+
+		pre code {
+			color: var(--vscode-editor-foreground);
+			tab-size: 4;
+		}
+
+		/** Theming */
+
+		.vscode-light pre {
+			background-color: rgba(255, 2, 2, 0.4);
+		}
+
+		.vscode-dark pre {
+			background-color: rgba(10, 10, 10, 0.4);
+		}
+
+		.vscode-high-contrast pre {
+			background-color: rgb(0, 0, 0);
+		}
+
+		.vscode-high-contrast h1 {
+			border-color: rgb(0, 0, 0);
+		}
+
+		.vscode-light table>thead>tr>th {
+			border-color: rgba(0, 0, 0, 0.69);
+		}
+
+		.vscode-dark table>thead>tr>th {
+			border-color: rgba(255, 255, 255, 0.69);
+		}
+
+		.vscode-light h1,
+		.vscode-light hr,
+		.vscode-light table>tbody>tr+tr>td {
+			border-color: rgba(0, 0, 0, 0.18);
+		}
+
+		.vscode-dark h1,
+		.vscode-dark hr,
+		.vscode-dark table>tbody>tr+tr>td {
+			border-color: rgba(255, 255, 255, 0.18);
+		}
+	</style>
+
+	<style>
+		/* Tomorrow Theme */
+		/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+		/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+		/* Tomorrow Comment */
+		.hljs-comment,
+		.hljs-quote {
+			color: #8e908c;
+		}
+
+		/* Tomorrow Red */
+		.hljs-variable,
+		.hljs-template-variable,
+		.hljs-tag,
+		.hljs-name,
+		.hljs-selector-id,
+		.hljs-selector-class,
+		.hljs-regexp,
+		.hljs-deletion {
+			color: #c82829;
+		}
+
+		/* Tomorrow Orange */
+		.hljs-number,
+		.hljs-built_in,
+		.hljs-builtin-name,
+		.hljs-literal,
+		.hljs-type,
+		.hljs-params,
+		.hljs-meta,
+		.hljs-link {
+			color: #f5871f;
+		}
+
+		/* Tomorrow Yellow */
+		.hljs-attribute {
+			color: #eab700;
+		}
+
+		/* Tomorrow Green */
+		.hljs-string,
+		.hljs-symbol,
+		.hljs-bullet,
+		.hljs-addition {
+			color: #718c00;
+		}
+
+		/* Tomorrow Blue */
+		.hljs-title,
+		.hljs-section {
+			color: #4271ae;
+		}
+
+		/* Tomorrow Purple */
+		.hljs-keyword,
+		.hljs-selector-tag {
+			color: #8959a8;
+		}
+
+		.hljs {
+			display: block;
+			overflow-x: auto;
+			color: #4d4d4c;
+			padding: 0.5em;
+		}
+
+		.hljs-emphasis {
+			font-style: italic;
+		}
+
+		.hljs-strong {
+			font-weight: bold;
+		}
+	</style>
+
+	<style>
+		/*
+ * Markdown PDF CSS
+ */
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+			padding: 0 12px;
+		}
+
+		pre {
+			background-color: #f8f8f8;
+			border: 1px solid #cccccc;
+			border-radius: 3px;
+			overflow-x: auto;
+			white-space: pre-wrap;
+			overflow-wrap: break-word;
+		}
+
+		pre code {
+			color: #ff5555;
+			/* bright red for example */
+			font-family: 'Hack Nerd Font', monospace;
+			font-size: 14px;
+		}
+
+		:not(pre):not(.hljs)>code {
+			background-color: #2e3440;
+			/* dark background */
+			color: #88c0d0;
+			/* light blue text */
+			padding: 2px 5px;
+			border-radius: 4px;
+			font-family: "Hack Nerd Font", monospace;
+			font-size: 90%;
+		}
+
+		pre:not(.hljs) {
+			padding: 23px;
+			line-height: 19px;
+		}
+
+
+		blockquote {
+			background: rgba(127, 127, 127, 0.1);
+			border-color: rgba(0, 122, 204, 0.5);
+		}
+
+		.emoji {
+			height: 1.4em;
+		}
+
+		code {
+			font-size: 14px;
+			line-height: 19px;
+		}
+
+		/* for inline code */
+		:not(pre):not(.hljs)>code {
+			color: #C9AE75;
+			/* Change the old color so it seems less like an error */
+			font-size: inherit;
+		}
+
+		/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+		.page {
+			page-break-after: always;
+		}
+	</style>
+
+	<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+
+<body>
+	<script>
+		mermaid.initialize({
+			startOnLoad: true,
+			theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+				? 'dark'
+				: 'default'
+		});
+	</script>
+	<h2 id="submission-by-kushal-subedi">submission by Kushal Subedi</h2>
+	<h2 id="git-and-github">Git and Github</h2>
+	<ul>
+		<li>Git is a version control tool based upon unix, It is used to track changes in files and folder</li>
+		<li>Github is a central repository where user can push their changes and also provides a collaborative
+			environment for a team to work together</li>
+	</ul>
+	<h2 id="creating-a-repository-in-git-and-using-it">Creating a Repository in git and using it</h2>
+	<ol>
+		<li>Run the following command in a folder where you want git to track your changes</li>
+	</ol>
+	<pre class="hljs"><code><div>git init .
+
+</div></code></pre>
+	<ol start="2">
+		<li>
+			<p>use <code>git status</code> to view tracked and untracked changes in your working directory.</p>
+		</li>
+		<li>
+			<p>use <code>git add &lt;filename&gt;</code> to add specific file to git staging area or use
+				<code>git add .</code> to add all files in staging area. you can also use <code>.gitignore</code> file
+				to filter files and folders that are not required to be stage
+				<img src="./materials/tracked-untracked.png" alt="alt text">
+			</p>
+		</li>
+		<li>
+			<p>use <code>git commit -m &quot;commit message&quot;</code> to commit the changes in staging area to the
+				local repository</p>
+		</li>
+		<li>
+			<p>use <code>git log</code> to view the commit history of the repository
+				<img src="./materials/gitlog.png" alt="alt text">
+			</p>
+		</li>
+	</ol>
+	<h2 id="q1-using-git-hooks-in-pre-commit-inprevious-code">Q1. Using git hooks in pre-commit inprevious code</h2>
+	<ul>
+		<li>Git hooks are scripts that run automatically at certain points in the Git workflow. They can be used to
+			enforce rules, run tests, or perform other actions before or after certain Git commands.</li>
+		<li>To use git hooks in the pre-commit phase, you can create a script in the <code>.git/hooks/pre-commit</code>
+			file. This script will run every time you try to commit changes.</li>
+	</ul>
+	<p><img src="./materials/pre-commit.png" alt="alt text">
+		<strong>Setting it for my pyhton project:</strong>
+		In this python project i want to ensure that formatting is proper, and it can build docker image succesfully
+		before committing the changes. So I will create a pre-commit hook that checks for these conditions. Assitionally
+		i have also added a commit-message check to ensure semantic commit messages.<br>
+		<strong>Running pre-commit hook:</strong>
+		<img src="./materials/runningpre.png" alt="alt text">
+		<img src="./materials/precommitfail.png" alt="alt text"> <br>
+		<strong>Creating pre-commit hook:</strong> <br>
+		<a href="./code/precommit-build.sh">precommit-build</a> <br>
+		<a href="./code/python-precommit-msg.sh">precommit-message-format</a>
+	</p>
+	<h2
+		id="q2-you-accidentally-committed-sensitive-credentials-to-git-repository-how-would-you-remove-them-from-the-entire-history-simulate-the-process-with-solution">
+		Q2. You accidentally committed sensitive credentials to Git repository. How would you remove them from the
+		entire history. (Simulate the process with solution)</h2>
+	<ul>
+		<li>If you accidentally committed sensitive credentials to a Git repository, you can remove them from the entire
+			history using the <code>git filter-repo</code> command or the <code>BFG Repo-Cleaner</code>. This will
+			rewrite the commit history and remove the sensitive information from all commits.</li>
+		<li><strong>Using git filter-repo:</strong></li>
+	</ul>
+	<pre class="hljs"><code><div>pip install git-filter-repo
+</div></code></pre>
+	<ul>
+		<li>Then you can use the following command to remove the sensitive file from the entire history:</li>
+	</ul>
+	<pre class="hljs"><code><div>git filter-repo --path &lt;file_path&gt; --invert-paths 
+</div></code></pre>
+	<p>add <code>--force</code> flag to force the changes</p>
+	<p>re attach original remote repository</p>
+	<pre class="hljs"><code><div>git remote add origin &lt;remote_repository_url&gt;
+</div></code></pre>
+	<p>add your changes to the remote repository</p>
+	<pre class="hljs"><code><div>git push origin --force
+</div></code></pre>
+	<p><strong>Convenction to follow:</strong></p>
+	<ul>
+		<li>use pre commit hooks to ensure that sensitive information is not committed to the repository in the first
+			place.</li>
+		<li>Use <code>.gitignore</code> file to ignore files that contain sensitive information.</li>
+		<li>Use environment variables to store sensitive information instead of hardcoding them in the code.</li>
+	</ul>
+	<p><img src="./materials/update-commit.png" alt="alt text">
+		we can see that the commit has been deleted and a new commit has been created with the changes made in the
+		previous commit. The sensitive information is no longer present in the commit history.</p>
+	<h2 id="q3-a-developer-has-accidentally-deleted-the-a-local-branch-can-we-recover-it-how">Q3. A developer has
+		accidentally deleted the a local branch. can we recover it? How?</h2>
+	<p>Yes it is very possible to recover a deleted branch in git. even if the branch is unmerged, git keeps a reference
+		to the last commit of the branch in the reflog. You can use the following command to recover it:</p>
+	<pre class="hljs"><code><div>git reflog
+</div></code></pre>
+	<p>This command will show you a list of all the recent actions in your repository, including the commits made on the
+		deleted branch. You can find the commit hash of the last commit on the deleted branch and then checkout that
+		commit to recover the branch.</p>
+	<pre class="hljs"><code><div>git checkout -b &lt;branch_name&gt; &lt;commit_hash&gt;
+</div></code></pre>
+	<p><img src="./materials/reflog.png" alt="alt text"></p>
+	<h2 id="q4-simulate-the-merge-conflict-and-resolve-it">Q4. Simulate the merge conflict and resolve it.</h2>
+	<p><img src="./materials/branches.png" alt="alt text">
+		To simulate a merge conflict, i have created <code>new_dev</code> branch from main , in the branch i will make
+		changes to the same file that is aslo being modified in the <code>dev</code> branch. and try to merge them
+		together.</p>
+	<pre><code class="language-mermaid"><div class="mermaid">graph TD;
+    A[main] --> B[new_dev];
+    A --> C[dev];
+    B --> D[conflict_file.txt];
+    C --> D;
+</div></code></pre>
+	<p>To resolve the merge conflict, i will follow these steps:</p>
+	<ol>
+		<li>First, i will checkout to the <code>new_dev</code> branch and merge the <code>dev</code> branch into it.
+		</li>
+	</ol>
+	<pre class="hljs"><code><div>git checkout new_dev
+git merge dev
+</div></code></pre>
+	<ol start="2">
+		<li>This will result in a merge conflict in the <code>answer.md</code> file.</li>
+		<li>I will open the <code>answer.md</code> file and resolve the conflict by choosing the changes i want to keep.
+			<img src="./materials/conflict.png" alt="alt text">
+		</li>
+		<li>Open the conflict file in a text editor, and you will see the conflict markers
+			<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and
+			<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. or open it with a merge tool like <code>git mergetool</code> ,
+			<code>vs code merge editor</code>
+		</li>
+		<li>you will see <code>head</code>, <code>new_dev</code> and <code>dev</code> changes in the file, you can
+			choose which changes to keep or modify them as needed.</li>
+	</ol>
+	<ul>
+		<li>head is the current branch you are on, in this case <code>new_dev</code></li>
+		<li><code>new_dev</code> is the branch you are merging into</li>
+		<li><code>dev</code> is the branch you are merging from
+			you can choose to keep changes from either branch or both, depending on your requirements.
+			<img src="materials/merge-editor.png" alt="">
+		</li>
+	</ul>
+	<ol start="6">
+		<li>After resolving the conflict, i will save the file and add it to the staging area.</li>
+	</ol>
+	<pre class="hljs"><code><div>git add answer.md
+</div></code></pre>
+	<p><strong>Proper way of merging branches:</strong> <br></p>
+	<p><strong>rebase &amp; merge</strong></p>
+	<ul>
+		<li>Rebase is a way to integrate changes from one branch into another by applying the changes on top of the
+			other branch. This results in a linear history and makes it easier to understand the changes made in the
+			repository.</li>
+	</ul>
+	<pre><code class="language-mermaid"><div class="mermaid">graph TD;
+    A[main] --> B[new_dev];
+    A --> C[dev];
+    B --> D[conflict_file.txt];
+    C --> D;
+    D --no new commit hash--> E[merged_file.txt];
+</div></code></pre>
+	<ul>
+		<li>Merge is a way to integrate changes from one branch into another by creating a new commit that combines the
+			changes from both branches. This results in a non-linear history and can make it harder to understand the
+			changes made in the repository.</li>
+	</ul>
+	<pre><code class="language-mermaid"><div class="mermaid">graph TD;
+    A[main] --> B[new_dev];
+    A --> C[dev];
+    B --> D[conflict_file.txt];
+    C --> D;
+    D --> F[new commit hash];
+    F --> E[merged_file.txt];
+</div></code></pre>
+	<ul>
+		<li>Rebase is used if their is no conflict between the branches, and you want to keep a linear history of the
+			changes made in the repository.</li>
+		<li>Merge is used if there are conflicts between the branches, or if you want to keep the history of the changes
+			made in both branches.
+			<img src="./materials/rebase.png" alt="alt text">
+			<img src="./materials/rebase-head.png" alt="alt text">
+		</li>
+	</ul>
+
+</body>
+
+</html>

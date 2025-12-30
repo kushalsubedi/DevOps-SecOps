@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  namespace: kushal-practical
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      serviceAccountName: nginx-sa
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          command: ["/bin/sh", "-c"]
+          args:
+            - echo "..... Contents of /etc/secrets/DB_PASSWORD:...."; cat /etc/secrets/DB_PASSWORD;
+              echo "...... Contents of /etc/config/APP_MODE:....."; cat /etc/config/APP_MODE;
+              echo "....... Sleeping forever...";
+              sleep 3600
+          ports:
+            - containerPort: 80
+
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "128Mi"
+              cpu: "250m"
+
+          volumeMounts:
+            - name: secret-volume
+              mountPath: /etc/secrets
+              readOnly: true
+            - name: config-volume
+              mountPath: /etc/config
+              readOnly: true
+
+      volumes:
+        - name: secret-volume
+          secret:
+            secretName: db-secret
+        - name: config-volume
+          configMap:
+            name: nginx-config
+

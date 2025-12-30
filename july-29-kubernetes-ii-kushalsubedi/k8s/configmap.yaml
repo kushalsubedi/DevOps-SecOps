@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: kushal-practical
+data:
+  APP_MODE: "production"
+  FEATURE_X_ENABLED: "true"
+  MAX_CONNECTIONS: "100"
+  LOG_LEVEL: "info"

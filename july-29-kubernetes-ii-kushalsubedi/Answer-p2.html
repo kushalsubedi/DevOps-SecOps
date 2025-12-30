@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Answer-p2.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="pod-lifecycle">Pod lifecycle</h2>
+<pre><code class="language-mermaid"><div class="mermaid">graph TD;
+    A[Pending] --> B[Running];
+    B --> C[Succeeded];
+    B --> D[Failed];
+    B --> E[CrashLoopBackOff];
+    D --> F[Terminating];
+    C --> F[Terminating];
+    E --> F[Terminating];
+</div></code></pre>
+<p>Pod lifecycle are the various stage a pod goes through from creation to deletion. The major lifecycle states of a pod are:</p>
+<ul>
+<li>Pending: The pod has been accepted by the Kubernetes system, but one or more of the containers has not been started yet. This can happen if the pod is waiting for resources to be allocated or if the pod is waiting for a node to be assigned.</li>
+<li>Running: The pod has been bound to a node, and all of the containers in the pod have been started. The pod is actively running and performing its intended function.</li>
+<li>Succeeded: All containers in the pod have terminated successfully, and the pod has completed its execution. The pod will not be restarted.</li>
+<li>Failed: At least one container in the pod has terminated with a failure, and the pod will not be restarted.</li>
+</ul>
+<h2 id="simulating-pod-lifecycle-states">Simulating pod lifecycle states</h2>
+<p>we can simulate different pod lifecycle states by creating pods with specific configurations that lead to those states. Here are examples of how to create pods in each of the mentioned states:</p>
+<h3 id="pending-pod">pending pod</h3>
+<p>Pending pod is a pod that has been accepted by the Kubernetes system but has not yet been scheduled to run on a node. This can happen for various reasons, such as insufficient resources or unsatisfiable scheduling constraints.</p>
+<p>for pending pod we can create a pod with a node selector that does not match any existing nodes or set unsatisfiable resources.
+<img src="materials/image100.png" alt="alt text"></p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Pod</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">pending-pod</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">nodeSelector:</span>
+    <span class="hljs-attr">non-existent:</span> <span class="hljs-string">"true"</span>  
+  <span class="hljs-attr">containers:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">nginx</span>
+    <span class="hljs-attr">materials/image:</span> <span class="hljs-string">nginx</span>
+</div></code></pre>
+<h3 id="running-pod">Running pod</h3>
+<p>Running pod is a pod that is currently active and executing its containers.</p>
+<p>for running pod we can create a simple pod with nginx materials/image.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Pod</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">running-pod</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">kushal-practical</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">containers:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">nginx</span>    
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">materials/image:</span> <span class="hljs-string">nginx</span>
+</div></code></pre>
+<p><img src="materials/image101.png" alt="alt text"></p>
+<h3 id="succeeded-pod">Succeeded pod</h3>
+<p>a succed pod is a pod that has completed its execution successfully. We can create a pod that runs a command and exits successfully.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Pod</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">succeeded-pod</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">kushal-practical</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">containers:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">success-container</span>
+    <span class="hljs-attr">materials/image:</span> <span class="hljs-string">busybox</span>
+    <span class="hljs-attr">command:</span> <span class="hljs-string">["sh",</span> <span class="hljs-string">"-c"</span><span class="hljs-string">,</span> <span class="hljs-string">"echo 'This pod has succeeded'; exit 0"</span><span class="hljs-string">]</span>
+  <span class="hljs-attr">restartPolicy:</span> <span class="hljs-string">Never</span>
+</div></code></pre>
+<p><img src="materials/image102.png" alt="alt text"></p>
+<h3 id="terminating-pod">terminating pod</h3>
+<p>a terminating pod is a pod that is in the process of being deleted.
+we can terminate a pod by deleting it using the kubectl delete command.</p>
+<pre class="hljs"><code><div>kubectl delete pod succeeded-pod
+</div></code></pre>
+<p><img src="materials/image103.png" alt="alt text"></p>
+<h3 id="crashloopbackoff-pod">crashLoopBackOff pod</h3>
+<p>a CrashLoopBackOff pod is a pod that is repeatedly crashing and restarting. We can create a pod that runs a command that fails repeatedly using restart always policy.
+<img src="materials/image104.png" alt="alt text">
+<img src="materials/image105.png" alt="alt text"></p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Pod</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">crashloopbackoff-pod</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">kushal-practical</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">containers:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">busybox</span>
+    <span class="hljs-attr">materials/image:</span> <span class="hljs-string">busybox</span>
+    <span class="hljs-attr">command:</span> <span class="hljs-string">["sh",</span> <span class="hljs-string">"-c"</span><span class="hljs-string">,</span> <span class="hljs-string">"exit 1"</span><span class="hljs-string">]</span>
+  <span class="hljs-attr">restartPolicy:</span> <span class="hljs-string">Always</span>
+</div></code></pre>
+<h2 id="creating-replicaset-to-spin-4-pods">Creating replicaset to spin 4 pods</h2>
+<p>replica set is a k8s resource that ensures a specified number of pod replicas are running at any given time. it is used to maintain the desired state of the application by automatically scaling the number of pods up or down based on the defined specifications.
+we can create a replica set that manages 4 replicas of a pod running nginx.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ReplicaSet</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">nginx-replicaset</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">4</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">nginx-demo</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">nginx-demo</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">nginx</span>
+        <span class="hljs-attr">materials/image:</span> <span class="hljs-string">nginx</span>
+
+</div></code></pre>
+<p>Viewing the pods created by the replica set:</p>
+<pre class="hljs"><code><div>kubectl get pods -l app=nginx-demo
+</div></code></pre>
+<p><img src="materials/image106.png" alt="alt text"></p>
+<p>After deleting some pods we can see that the replica set is automatically creating new pods to maintain the desired state of 4 replicas.</p>
+<p><img src="materials/image107.png" alt="alt text">
+<img src="materials/image108.png" alt="alt text"></p>
+<p><strong>What happen after deletion</strong>
+after we delete the 1 pod of replicaset the replica set will automatically create a new pod to maintain the desired state of 4 replicas. This is because the replica set continuously monitors the number of pods and ensures that the specified number of replicas is always running.</p>
+<p><strong>How does Replicaset identify which pod is “missing” ?</strong>
+replica set use label selectors to identify the pods that are missing or need to be created. When a pod is deleted, the replica set checks the current state of the pods and compares it with the desired state defined in the replica set specification. If it finds that the number of running pods is less than the desired number, it creates a new pod to fill the gap.</p>
+<p><strong>Manually change the label of one pod to not match the selector. Does ReplicaSet fix it ?</strong>
+to manually change the label of one pod to not match the selector, we can use the following command:</p>
+<pre class="hljs"><code><div>kubectl label pod &lt;pod-name&gt; app=nginx-demo-2 --overwrite
+</div></code></pre>
+<p><img src="materials/image109.png" alt="alt text">
+after we manually change the label of one pod the label changed pod is treated as a standalone pod and is no longer managed by the replica set. The replica set will not fix it or create a new pod to match the selector. It will continue to manage the other pods that match the selector., but the replicaset will create a new pod to maintain the desired state of 4 replicas. so we can see total of 5 pods running.
+<img src="materials/image110.png" alt="alt text"></p>
+<h2 id="create-a-rollback-deployment">Create a rollback deployment</h2>
+<p>rollbacks in k8s are used to revert a deployment to a previous version in case of issues or failures. This allows us to quickly restore the application to a known good state without having to manually recreate the previous configuration.</p>
+<p>To simulate a rollback scenario let us create a deployment file with initial version</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">nginx-deploy</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">nginx-app</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">nginx-app</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">nginx</span>
+        <span class="hljs-attr">materials/image:</span> <span class="hljs-string">nginx:1.19</span>
+</div></code></pre>
+<p>next apply the deployment using the command:</p>
+<pre class="hljs"><code><div>kubectl apply -f rollback.yaml
+</div></code></pre>
+<p><strong>Now</strong> rollout the deployment to see the current state:</p>
+<pre class="hljs"><code><div>kubectl rollout status deployment nginx-deploy
+</div></code></pre>
+<p><img src="materials/image111.png" alt="alt text"></p>
+<p>Let us set nginx materials/image tag to 1.25 manually</p>
+<p><img src="materials/image112.png" alt="alt text"></p>
+<p>now rollout the deployment to see the current state and check the materials/image version of the pods</p>
+<p><img src="materials/image113.png" alt="alt text"></p>
+<pre class="hljs"><code><div>kubectl rollout undo deployment nginx-deploy
+</div></code></pre>
+<p>now Let us perform rollout undo to revert the deployment to the previous state</p>
+<p><img src="materials/image.png" alt="alt text"></p>
+<p>We can see that our materials/image version is reverted to 1.19</p>
+
+</body>
+</html>

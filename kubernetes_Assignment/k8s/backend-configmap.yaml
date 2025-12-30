@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend1-env
+  namespace: default
+data:
+  PORT: "3000"
+  DB_PORT: "5432"
+  DB_HOST: "postgres.default.svc.cluster.local"
+  DB_USER: "postgres"
+  DB_NAME: "postgres"
+  DB_CLIENT: "pg"
+  NODE_ENV: "local"
+  FRONTEND_URL: "https://blog.local"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend2-env
+  namespace: default
+data:
+  PORT: "3001"
+  DB_PORT: "5432"
+  DB_HOST: "postgres.default.svc.cluster.local"
+  DB_USER: "postgres"
+  DB_NAME: "postgres"
+  DB_CLIENT: "pg"
+  NODE_ENV: "local"
+  FRONTEND_URL: "https://blog.local"

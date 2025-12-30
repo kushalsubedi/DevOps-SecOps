@@ -1,0 +1,3 @@
+[submodule "terraform-repo"]
+	path = terraform-repo
+	url = git@github.com:kushalsubedi/Terraform-basic.git

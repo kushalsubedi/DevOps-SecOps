@@ -1,0 +1,11 @@
+kushal_user         = "kushalsubedi"
+key_pair_name       = "kushal"
+vpc_name            = "group-b"
+subnet_name         = "group-b-public-subnet-a"
+ami_id              = "ami-03966ae2786f03525"
+instance_type       = "t2.micro"
+availability_zone   = "us-east-1a"
+private_subnet_ids  = ["subnet-032768b23fa6a4424", "subnet-0cbd8407073cbc0e9"]
+db_user_name        = "kushal"
+db_password         = "P_ssw0rd123"
+db_port             = 5432

@@ -1,0 +1,31 @@
+
+services:
+  frontend:
+    image: kushalsubedi/node-frontend:v0.0.2
+    ports:
+      - "8090:80"
+    networks:
+      - my_overlay
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      mode: replicated
+      replicas: 2
+
+      resources:
+        limits:
+          memory: 215M
+          cpus: '0.5'
+      placement:
+        constraints:
+          - node.labels.type != manager
+      restart_policy:
+        condition: on-failure
+
+networks:
+  my_overlay:
+    external: true
+

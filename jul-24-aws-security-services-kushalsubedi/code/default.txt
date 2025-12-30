@@ -1,0 +1,2 @@
+This is a default file.
+Try accessing: /etc/passwd

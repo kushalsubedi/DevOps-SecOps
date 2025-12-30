@@ -1,0 +1,3 @@
+- Write a report on vulnerabilities that you can find on the fullstack application that you’ve coded in the previous class(app development class). Also suggest mitigating measures for them.
+- Research on RCE, Path Traversal, SSRF and make a small application vulnerable to them.
+- Read OWASP Top 10 and Secure Coding Practices Checklist, attached on the resources slide and map every issue in OWASP Top 10 to the Secure Coding Practices Checklists. 

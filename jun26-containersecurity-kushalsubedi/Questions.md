@@ -1,0 +1,5 @@
+- Build and run a Docker image with a non-root user.
+- Explain users-remapping in detail and mention what sort of vulnerabilities or exploitation does it prevent and how it can be done.
+- Create a custom seccomp or AppArmor profile and apply it to the container.
+- Perform audit scanning against existing containers and make an improvement of obtained CIS score.
+- Research and replicate a real world docker container escape(as example CVE-2019-5736 ) write a PoC and mitigation steps

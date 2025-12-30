@@ -1,0 +1,4 @@
+*.zip
+*.exe
+terraform-provider-*
+

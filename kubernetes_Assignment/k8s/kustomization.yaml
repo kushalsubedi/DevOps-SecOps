@@ -1,0 +1,8 @@
+# k8s/kustomization.yaml
+resources:
+- ingress-resource.yaml
+ - nginx-home-dep.yaml
+ - nginx-about-dep.yaml
+ - about-config.yaml
+ - home-config.yaml
+

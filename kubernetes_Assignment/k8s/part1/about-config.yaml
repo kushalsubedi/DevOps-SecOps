@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: about-index
+data:
+  index.html: |
+    <html>
+    <head><title>About</title></head>
+    <body><h1>This is the About page!</h1></body>
+    </html>
+

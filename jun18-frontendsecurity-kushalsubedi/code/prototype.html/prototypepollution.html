@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        const fav_fruits = ["pineapple", "banana", "apple",
+            "orange", "kiwi"];
+
+        // Oblect of user 
+        const user = {
+            name: "Kushal",
+            age: 24,
+            email: "kushalsubedi20@gmail.com",
+            isAdmin: true,
+            getDetails() {
+                return `${this.name} is ${this.age} years old.`;
+            }
+        };
+
+        const user2 = {
+            name: "second user",
+            age: 24,
+            email: "seconduser@gmail.com",
+
+        };
+        const user3 = Object.create(null);
+        user3.name = "third man"
+
+        console.log(user.getDetails());
+
+    </script>
+</body>
+
+</html>

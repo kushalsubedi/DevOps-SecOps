@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ANSWERS.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="before-jumping-into-application-deplyment">Before jumping into application deplyment.</h2>
+<p>I'm using kubeadm cluster that i have created in my previous class. and i have used the kubeadm config in my local machine. so that i donot have to ssh into the master node everytime., To do so follow given steps:</p>
+<ol>
+<li>Install kubectl in your local machine.</li>
+<li>copy the kubeadm config file from master node to your local machine.</li>
+</ol>
+<pre class="hljs"><code><div>cat /etc/kubernetes/admin.conf
+</div></code></pre>
+<p>now copy that output and paste it under <code>~/.kube/config</code> in your local machine.</p>
+<pre class="hljs"><code><div>mv ~/.kube/config ~/.kube/config.baka
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"paste the kubeadm config file here"</span> &gt; ~/.kube/config
+</div></code></pre>
+<p>Now i can use kubeadm cluster from my local machine without sshing into the master node.</p>
+<p>We can see that it is working fine
+<img src="materials/image-2.png" alt="alt text"></p>
+<h2 id="etcd-database-and-its-role-in-k8s-cluster">ETCD database and its role in k8s cluster</h2>
+<p>ETCD is a distributed key-value store that is used to store the configuration data of a k8s cluster. It is the backbone of the k8s cluster and stores all the data related to the cluster state, including the state of the nodes, pods, services, and other resources.</p>
+<h2 id="k8s-ingress-controller">k8s ingress controller</h2>
+<h3 id="what-is-a-k8s-ingress-controller">What is a k8s Ingress Controller?</h3>
+<p>A k8s Ingress controller is a special load balancer that manages external access to services in a k8s cluster. It acts as an entry point for external traffic and routes requests to the appropriate services based on defined rules.</p>
+<pre><code class="language-mermaid"><div class="mermaid">graph TD;
+    A[external traffic] -->|Ingress rules| B(ingress controller)
+    B --> C[Service A]
+    B --> D[Service B]
+    B --> E[Service C]
+</div></code></pre>
+<h3 id="key-components">Key Components:</h3>
+<ol>
+<li><strong>Ingress Resource</strong>: A k8s API object that defines rules for routing external HTTP/HTTPS traffic to services</li>
+<li><strong>Ingress Controller</strong>: The actual implementation that reads Ingress resources and configures the underlying load balancer</li>
+</ol>
+<h3 id="popular-ingress-controllers">Popular Ingress Controllers:</h3>
+<ul>
+<li><strong>NGINX Ingress Controller</strong></li>
+<li><strong>Traefik</strong></li>
+<li><strong>HAProxy</strong></li>
+<li><strong>AWS ALB Controller</strong></li>
+<li><strong>GCE Ingress</strong></li>
+</ul>
+<h3 id="benefits-of-ingress-controllers">Benefits of Ingress Controllers:</h3>
+<ul>
+<li><strong>Centralized routing</strong>: Single entry point for multiple services</li>
+<li><strong>SSL termination</strong>: Handle HTTPS certificates at the ingress level</li>
+<li><strong>Path-based routing</strong>: Route traffic based on URL paths</li>
+<li><strong>Host-based routing</strong>: Route traffic based on domain names</li>
+<li><strong>Load balancing</strong>: Distribute traffic across multiple pods</li>
+</ul>
+<h3 id="nginx-ingress-controller-deployment">Nginx Ingress Controller Deployment</h3>
+<p>To deploy the Nginx Ingress controller, you can use the official manifests:</p>
+<pre class="hljs"><code><div>
+kubectl apply -f https://raw.githubusercontent.com/k8s/ingress-nginx/controller-v1.8.2/deploy/static/provider/cloud/deploy.yaml
+</div></code></pre>
+<p><strong>using helm</strong>:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Add the ingress-nginx repository</span>
+helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+
+helm repo update
+
+<span class="hljs-comment"># Install the ingress controller</span>
+helm install ingress-nginx ingress-nginx/ingress-nginx \
+  --namespace ingress-nginx --create-namespace \
+  --<span class="hljs-built_in">set</span> controller.service.type=LoadBalancer \
+  --<span class="hljs-built_in">set</span> controller.publishService.enabled=<span class="hljs-literal">true</span>
+</div></code></pre>
+<p><img src="materials/image.png" alt="alt text"></p>
+<p><strong>Checking ingress controller status</strong>:</p>
+<pre class="hljs"><code><div>kubectl get pods -n ingress-nginx
+</div></code></pre>
+<p><img src="materials/image-1.png" alt="alt text"></p>
+<h3 id="adding-metallb-for-load-balancing">Adding Metallb for Load Balancing</h3>
+<p>Metallb is a load-balancer implementation for bare-metal Kubernetes clusters. It allows you to expose services externally by assigning them an IP address from a pool of addresses.</p>
+<p>TO instyall metallb use following command:</p>
+<pre class="hljs"><code><div>helm repo add metallb https://metallb.github.io/metallb
+helm repo update
+
+helm install metallb metallb/metallb \
+  --create-namespace \
+  --namespace metallb-system
+</div></code></pre>
+<p>Next we need to add Ip address pool for metallb to use. Create a Ip pool</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">metallb.io/v1beta1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">IPAddressPool</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">my-ip-pool</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">metallb-system</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">addresses:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-number">192.168</span><span class="hljs-number">.121</span><span class="hljs-number">.200</span><span class="hljs-number">-192.168</span><span class="hljs-number">.121</span><span class="hljs-number">.210</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">metallb.io/v1beta1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">L2Advertisement</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">l2-advertisement</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">metallb-system</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">ipAddressPools:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">my-ip-pool</span>
+</div></code></pre>
+<p>In the above section we have created a IP address pool from
+our network range of VM.
+In the below section we have created a L2 advertisement for the IP address pool we created above.</p>
+<p><strong>What is L2 Advertisement?</strong>
+L2 Advertisement is a way to advertise the IP address pool to the network. It allows the IP address pool to be used by the services in the cluster.</p>
+<p>after applying the above manifest we can see that an External IP address is assigned to the ingress controller service.</p>
+<pre class="hljs"><code><div>kubectl get svc -n ingress-nginx
+</div></code></pre>
+<p><img src="materials/image-3.png" alt="alt text"></p>
+<h2 id="checking-the-ingress-controller-and-lb">Checking the ingress controller and LB</h2>
+<p>I have created 2 simple nginx deployment and exposed them using a service of type LoadBalancer.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">nginx-home</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">nginx-home</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">nginx-home</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">nginx</span>
+        <span class="hljs-attr">materials/image:</span> <span class="hljs-string">nginx:alpine</span>
+        <span class="hljs-attr">ports:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">80</span>
+        <span class="hljs-attr">volumeMounts:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">home-content</span>
+          <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/usr/share/nginx/html</span>
+      <span class="hljs-attr">volumes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">home-content</span>
+        <span class="hljs-attr">configMap:</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">home-index</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Service</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">nginx-home</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">app:</span> <span class="hljs-string">nginx-home</span>
+  <span class="hljs-attr">ports:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">protocol:</span> <span class="hljs-string">TCP</span>
+    <span class="hljs-attr">port:</span> <span class="hljs-number">80</span>
+    <span class="hljs-attr">targetPort:</span> <span class="hljs-number">80</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ConfigMap</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">home-index</span>
+<span class="hljs-attr">data:</span>
+  <span class="hljs-attr">index.html:</span> <span class="hljs-string">|
+    &lt;html&gt;
+    &lt;head&gt;&lt;title&gt;Home&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;&lt;h1&gt;Welcome to the Home page!&lt;/h1&gt;&lt;/body&gt;
+    &lt;/html&gt;
+</span></div></code></pre>
+<p>Similarly i have created another deployment for <code>about</code> page.</p>
+<p>Now let's add Ingress resource to route the traffic to the above services.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Ingress</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">multi-path-ingress</span>
+  <span class="hljs-attr">annotations:</span>
+    <span class="hljs-attr">nginx.ingress.kubernetes.io/rewrite-target:</span> <span class="hljs-string">/</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">ingressClassName:</span> <span class="hljs-string">nginx</span>
+  <span class="hljs-attr">rules:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">host:</span> <span class="hljs-string">mytest.local</span>
+    <span class="hljs-attr">http:</span>
+      <span class="hljs-attr">paths:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">path:</span> <span class="hljs-string">/home</span>
+        <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
+        <span class="hljs-attr">backend:</span>
+          <span class="hljs-attr">service:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">nginx-home</span>
+            <span class="hljs-attr">port:</span>
+              <span class="hljs-attr">number:</span> <span class="hljs-number">80</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">path:</span> <span class="hljs-string">/about</span>
+        <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
+        <span class="hljs-attr">backend:</span>
+          <span class="hljs-attr">service:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">nginx-about</span>
+            <span class="hljs-attr">port:</span>
+              <span class="hljs-attr">number:</span> <span class="hljs-number">80</span>
+
+</div></code></pre>
+<p>Now we cann apply our manifest and check the ingress resource.</p>
+<p><img src="materials/image-4.png" alt="alt text"></p>
+<p>Now you can test by using curl command</p>
+<pre class="hljs"><code><div>curl -H <span class="hljs-string">"Host: mytest.local"</span> http://localhost:8080/home
+</div></code></pre>
+<p><img src="materials/image-5.png" alt="alt text"></p>
+<p>Let's add the externalip to our <code>/etc/hosts</code> file to access the service using the hostname <code>mytest.local</code>.</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">echo</span> <span class="hljs-string">"192.168.121.200 mytest.local"</span> | sudo tee -a /etc/hosts
+</div></code></pre>
+<p><img src="materials/image-6.png" alt="alt text"></p>
+<p>Now we can directly curl the service using the hostname.</p>
+<pre class="hljs"><code><div>curl http://mytest.local/home
+</div></code></pre>
+<p><img src="materials/image-7.png" alt="alt text"></p>
+<p><strong>In Browser:</strong></p>
+<p>Open your browser and navigate to <code>http://mytest.local/home</code> and <code>http://mytest.local/about</code> to see the respective pages.</p>
+<p><img src="materials/image-8.png" alt="alt text"></p>
+<p><img src="materials/image-9.png" alt="alt text"></p>
+<p><strong>Architecture Diagram:</strong></p>
+<p><img src="materials/image-11.png" alt="alt text"></p>
+<h2 id="three-tier-application-with-ingress">Three tier application with Ingress</h2>
+<p>3 tier application consist a frontend service, backend service and a database service.
+We are deploying our previously created blog application as a 3 tier application.</p>
+<p>Create a frontend deployment and service that will be responsible for serving the blog application frontend part.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">frontend</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">frontend</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">frontend</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">frontend</span>
+        <span class="hljs-attr">materials/image:</span> <span class="hljs-string">kushalsubedi/frontend:v3.0.0</span>
+        <span class="hljs-attr">ports:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">80</span>
+      <span class="hljs-attr">volumes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">frontend-env</span>
+        <span class="hljs-attr">configMap:</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">frontend-env</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Service</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">frontend</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">app:</span> <span class="hljs-string">frontend</span>
+  <span class="hljs-attr">ports:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">protocol:</span> <span class="hljs-string">TCP</span>
+    <span class="hljs-attr">port:</span> <span class="hljs-number">80</span>
+    <span class="hljs-attr">targetPort:</span> <span class="hljs-number">80</span>
+</div></code></pre>
+<p>In this above manifest we have created a deployment for frontend service and i have create fe service and expose port 80.</p>
+<p>I have also update my previous ingress resource to route the traffic to the frontend service.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Ingress</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">multi-path-ingress</span>
+  <span class="hljs-attr">annotations:</span>
+    <span class="hljs-attr">nginx.ingress.kubernetes.io/rewrite-target:</span> <span class="hljs-string">/</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">ingressClassName:</span> <span class="hljs-string">nginx</span>
+  <span class="hljs-attr">rules:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">host:</span> <span class="hljs-string">blog.local</span>
+    <span class="hljs-attr">http:</span>
+      <span class="hljs-attr">paths:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">path:</span> <span class="hljs-string">/</span>
+        <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
+        <span class="hljs-attr">backend:</span>
+          <span class="hljs-attr">service:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">frontend</span>
+            <span class="hljs-attr">port:</span>
+              <span class="hljs-attr">number:</span> <span class="hljs-number">80</span>
+</div></code></pre>
+<p>Create a backend1 and backend2 deployment and service that will be responsible for serving the blog application backend part.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend1</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">backend1</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">backend1</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">backend1</span>
+        <span class="hljs-attr">materials/image:</span> <span class="hljs-string">kushalsubedi/backend1:v2.0.0</span>
+        <span class="hljs-attr">ports:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">3000</span>
+      <span class="hljs-attr">volumes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-env</span>
+        <span class="hljs-attr">configMap:</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-env</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Service</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend1</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">app:</span> <span class="hljs-string">backend1</span>
+  <span class="hljs-attr">ports:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">protocol:</span> <span class="hljs-string">TCP</span>
+    <span class="hljs-attr">port:</span> <span class="hljs-number">3000</span>
+    <span class="hljs-attr">targetPort:</span> <span class="hljs-number">3000</span>
+</div></code></pre>
+<p><strong>Backend2 Deployment and Service:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend2</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">backend2</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">backend2</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">backend2</span>
+        <span class="hljs-attr">materials/image:</span> <span class="hljs-string">kushalsubedi/backend2:v2.0.0</span>
+        <span class="hljs-attr">ports:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">3001</span>
+      <span class="hljs-attr">volumes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">backend2-env</span>
+        <span class="hljs-attr">configMap:</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">backend2-env</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Service</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend2</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">app:</span> <span class="hljs-string">backend2</span>
+  <span class="hljs-attr">ports:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">protocol:</span> <span class="hljs-string">TCP</span>
+    <span class="hljs-attr">port:</span> <span class="hljs-number">3001</span>
+    <span class="hljs-attr">targetPort:</span> <span class="hljs-number">3001</span>
+</div></code></pre>
+<p><strong>Update Ingress resource for backend services:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Ingress</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">multi-path-ingress</span>
+  <span class="hljs-attr">annotations:</span>
+    <span class="hljs-attr">nginx.ingress.kubernetes.io/rewrite-target:</span> <span class="hljs-string">/</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">ingressClassName:</span> <span class="hljs-string">nginx</span>
+  <span class="hljs-attr">rules:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">host:</span> <span class="hljs-string">blog.local</span>
+    <span class="hljs-attr">http:</span>
+      <span class="hljs-attr">paths:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">path:</span> <span class="hljs-string">/</span>
+        <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
+        <span class="hljs-attr">backend:</span>
+          <span class="hljs-attr">service:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">frontend</span>
+            <span class="hljs-attr">port:</span>
+              <span class="hljs-attr">number:</span> <span class="hljs-number">80</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">path:</span> <span class="hljs-string">/api/users</span>
+        <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
+        <span class="hljs-attr">backend:</span>
+          <span class="hljs-attr">service:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">backend1</span>
+            <span class="hljs-attr">port:</span>
+              <span class="hljs-attr">number:</span> <span class="hljs-number">3000</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">path:</span> <span class="hljs-string">/api/blogs</span>
+        <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
+        <span class="hljs-attr">backend:</span>
+          <span class="hljs-attr">service:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">backend2</span>
+            <span class="hljs-attr">port:</span>
+              <span class="hljs-attr">number:</span> <span class="hljs-number">3001</span>
+</div></code></pre>
+<h2 id="checking-the-frontend-being-served-by-the-ingress-controller">Checking the frontend being served by the ingress controller</h2>
+<p>After applying the above manifests, you can check the frontend service by accessing it through the ingress controller</p>
+<p><img src="materials/image-12.png" alt="alt text"></p>
+<p>We can see our frontend application is deployed and accessible via the ingress controller.</p>
+<h2 id="create-backend-deployments">Create Backend Deployments.</h2>
+<p>We have 2 backend services, backend1 and backend2. Backend1 is responsible to create user and save user data to the database. Backend2 is responsible to create blog and save blog data to the database.</p>
+<p>let's create backend1 and backend2 deployments and service.</p>
+<p><strong>Backend1 Deployment and Service:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend1</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">backend1</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">backend1</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">backend1</span>
+        <span class="hljs-attr">materials/image:</span> <span class="hljs-string">kushalsubedi/backend1:v4.0.0</span>
+        <span class="hljs-attr">ports:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">3000</span>
+        <span class="hljs-attr">envFrom:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">configMapRef:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-env</span>
+        <span class="hljs-attr">env:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">DB_PASSWORD</span>
+          <span class="hljs-attr">valueFrom:</span>
+            <span class="hljs-attr">secretKeyRef:</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-secrets</span>
+              <span class="hljs-attr">key:</span> <span class="hljs-string">DB_PASSWORD</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">CLERK_SECRET_KEY</span>
+          <span class="hljs-attr">valueFrom:</span>
+            <span class="hljs-attr">secretKeyRef:</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-secrets</span>
+              <span class="hljs-attr">key:</span> <span class="hljs-string">CLERK_SECRET_KEY</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">CLERK_PUBLISHABLE_KEY</span>
+          <span class="hljs-attr">valueFrom:</span>
+            <span class="hljs-attr">secretKeyRef:</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-secrets</span>
+              <span class="hljs-attr">key:</span> <span class="hljs-string">CLERK_PUBLISHABLE_KEY</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Service</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend1</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">app:</span> <span class="hljs-string">backend1</span>
+  <span class="hljs-attr">ports:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">protocol:</span> <span class="hljs-string">TCP</span>
+    <span class="hljs-attr">port:</span> <span class="hljs-number">3000</span>
+    <span class="hljs-attr">targetPort:</span> <span class="hljs-number">3000</span>
+
+
+</div></code></pre>
+<p><strong>Backend2 Deployment and Service:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend2</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">backend2</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">backend2</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">backend2</span>
+        <span class="hljs-attr">materials/image:</span> <span class="hljs-string">kushalsubedi/backend2:v4.0.0</span>
+        <span class="hljs-attr">ports:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">3001</span>
+        <span class="hljs-attr">envFrom:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">configMapRef:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">backend2-env</span>
+        <span class="hljs-attr">env:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">DB_PASSWORD</span>
+          <span class="hljs-attr">valueFrom:</span>
+            <span class="hljs-attr">secretKeyRef:</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">backend2-secrets</span>
+              <span class="hljs-attr">key:</span> <span class="hljs-string">DB_PASSWORD</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">CLERK_SECRET_KEY</span>
+          <span class="hljs-attr">valueFrom:</span>
+            <span class="hljs-attr">secretKeyRef:</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">backend2-secrets</span>
+              <span class="hljs-attr">key:</span> <span class="hljs-string">CLERK_SECRET_KEY</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">CLERK_PUBLISHABLE_KEY</span>
+          <span class="hljs-attr">valueFrom:</span>
+            <span class="hljs-attr">secretKeyRef:</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">backend2-secrets</span>
+              <span class="hljs-attr">key:</span> <span class="hljs-string">CLERK_PUBLISHABLE_KEY</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Service</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend2</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">app:</span> <span class="hljs-string">backend2</span>
+  <span class="hljs-attr">ports:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">protocol:</span> <span class="hljs-string">TCP</span>
+    <span class="hljs-attr">port:</span> <span class="hljs-number">3001</span>
+    <span class="hljs-attr">targetPort:</span> <span class="hljs-number">3001</span>
+</div></code></pre>
+<p>The above backend1 and backend2 deployments are using the materials/images <code>kushalsubedi/backend1:v4.0.0</code> and <code>kushalsubedi/backend2:v4.0.0</code> respectively. These materials/images are built with the necessary environment variables and secrets to connect to the database and Clerk authentication service.</p>
+<p><strong>Backend 1 and Backend2 Config map</strong></p>
+<pre class="hljs"><code><div>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ConfigMap</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-env</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">default</span>
+<span class="hljs-attr">data:</span>
+  <span class="hljs-attr">PORT:</span> <span class="hljs-string">"3000"</span>
+  <span class="hljs-attr">DB_PORT:</span> <span class="hljs-string">"5432"</span>
+  <span class="hljs-attr">DB_HOST:</span> <span class="hljs-string">"postgres.default.svc.cluster.local"</span>
+  <span class="hljs-attr">DB_CLIENT:</span> <span class="hljs-string">"pg"</span>
+  <span class="hljs-attr">NODE_ENV:</span> <span class="hljs-string">"local"</span>
+  <span class="hljs-attr">FRONTEND_URL:</span> <span class="hljs-string">"https://blog.local"</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ConfigMap</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend2-env</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">default</span>
+<span class="hljs-attr">data:</span>
+  <span class="hljs-attr">PORT:</span> <span class="hljs-string">"3001"</span>
+  <span class="hljs-attr">DB_PORT:</span> <span class="hljs-string">"5432"</span>
+  <span class="hljs-attr">DB_HOST:</span> <span class="hljs-string">"postgres.default.svc.cluster.local"</span>
+  <span class="hljs-attr">DB_CLIENT:</span> <span class="hljs-string">"pg"</span>
+  <span class="hljs-attr">NODE_ENV:</span> <span class="hljs-string">"local"</span>
+  <span class="hljs-attr">FRONTEND_URL:</span> <span class="hljs-string">"https://blog.local"</span>
+</div></code></pre>
+<p>I have added relavent environment variables to the config maps for backend1 and backend2 deployments. While i also have added secrets for database password and Clerk authentication keys.
+<strong>Backend Secrets:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Secret</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-secrets</span>
+<span class="hljs-attr">type:</span> <span class="hljs-string">Opaque</span>
+<span class="hljs-attr">stringData:</span>
+  <span class="hljs-attr">DB_PASSWORD:</span> <span class="hljs-string">"0000"</span>
+  <span class="hljs-attr">CLERK_SECRET_KEY:</span> <span class="hljs-string">"****"</span>
+  <span class="hljs-attr">CLERK_PUBLISHABLE_KEY:</span> <span class="hljs-string">"****"</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Secret</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">backend2-secrets</span>
+<span class="hljs-attr">type:</span> <span class="hljs-string">Opaque</span>
+<span class="hljs-attr">stringData:</span>
+  <span class="hljs-attr">DB_PASSWORD:</span> <span class="hljs-string">"0000"</span>
+  <span class="hljs-attr">CLERK_SECRET_KEY:</span> <span class="hljs-string">"sk_test_tFTEZn6QogIWeBc8XBLVt4juxAIEXzz2Coyg9Dc6Mv"</span>
+  <span class="hljs-attr">CLERK_PUBLISHABLE_KEY:</span> <span class="hljs-string">"pk_test_cmVndWxhci1zYXR5ci0zMS5jbGVyay5hY2NvdW50cy5kZXYk"</span>
+<span class="hljs-meta">---</span>
+</div></code></pre>
+<p>I have used the secrets and config in backend1 and backend2 deployments.</p>
+<pre class="hljs"><code><div>        <span class="hljs-attr">envFrom:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">configMapRef:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-env</span>
+        <span class="hljs-attr">env:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">DB_PASSWORD</span>
+          <span class="hljs-attr">valueFrom:</span>
+            <span class="hljs-attr">secretKeyRef:</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-secrets</span>
+              <span class="hljs-attr">key:</span> <span class="hljs-string">DB_PASSWORD</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">CLERK_SECRET_KEY</span>
+          <span class="hljs-attr">valueFrom:</span>
+            <span class="hljs-attr">secretKeyRef:</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-secrets</span>
+              <span class="hljs-attr">key:</span> <span class="hljs-string">CLERK_SECRET_KEY</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">CLERK_PUBLISHABLE_KEY</span>
+          <span class="hljs-attr">valueFrom:</span>
+            <span class="hljs-attr">secretKeyRef:</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">backend1-secrets</span>
+              <span class="hljs-attr">key:</span> <span class="hljs-string">CLERK_PUBLISHABLE_KEY</span>
+</div></code></pre>
+<p>Now we need to update our ingress resource to route the traffic to the backend services.</p>
+<pre class="hljs"><code><div>      <span class="hljs-bullet">-</span> <span class="hljs-attr">path:</span> <span class="hljs-string">/api/users</span>
+        <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
+        <span class="hljs-attr">backend:</span>
+          <span class="hljs-attr">service:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">backend1</span>
+            <span class="hljs-attr">port:</span>
+              <span class="hljs-attr">number:</span> <span class="hljs-number">3000</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">path:</span> <span class="hljs-string">/api/blogs</span>
+        <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
+        <span class="hljs-attr">backend:</span>
+          <span class="hljs-attr">service:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">backend2</span>
+            <span class="hljs-attr">port:</span>
+              <span class="hljs-attr">number:</span> <span class="hljs-number">3001</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">path:</span> <span class="hljs-string">/api/comments</span>
+        <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
+        <span class="hljs-attr">backend:</span>
+          <span class="hljs-attr">service:</span>
+            <span class="hljs-attr">name:</span> <span class="hljs-string">backend2</span>
+            <span class="hljs-attr">port:</span>
+              <span class="hljs-attr">number:</span> <span class="hljs-number">3001</span>
+</div></code></pre>
+<p>We need to update our <code>ingress-resource.yaml</code> with above code.</p>
+<p>let's apply the <code>backend1-deployment.yaml</code>, <code>backend2-deployment.yaml</code>, <code>backend-configmap.yaml</code>, <code>secret.yaml</code> and <code>ingress-resource.yaml</code> manifests.</p>
+<pre class="hljs"><code><div>kubectl apply -f backend1-deployment.yaml
+kubectl apply -f backend2-deployment.yaml
+kubectl apply -f backend-configmap.yaml
+kubectl apply -f secret.yaml
+kubectl apply -f ingress-resource.yaml
+</div></code></pre>
+<p>After applying the service check either the pods are creating, running or not also check service and ingress resource.
+<img src="materials/image-14.png" alt="alt text"></p>
+<p>we can see that our <code>backend1</code> and <code>backend2</code> pods service are running and ingress resource is created successfully.
+now check the ingress resource by running the following command:</p>
+<pre class="hljs"><code><div>kubectl describe ingress multi-path-ingress
+</div></code></pre>
+<p><img src="materials/image-15.png" alt="alt text">
+We can see that the ingress resource is routing the traffic to the backend services correctly.</p>
+<p><strong>Also check pods</strong></p>
+<pre class="hljs"><code><div>kubectl get pods -n default
+
+</div></code></pre>
+<p><img src="materials/image-16.png" alt="alt text">
+We can see that our pods are also running, i'll explain abour postgres and database later.</p>
+<h2 id="database-statefulset-and-service">Database Statefulset and Service</h2>
+<p>We need to create a statefulset for the postgres database
+So, <strong>what is a StatefulSet?</strong>
+A StatefulSet is a Kubernetes resource that manages the deployment and scaling of a set of pods, providing guarantees about the ordering and uniqueness of these pods. It is used for stateful applications that require stable network identities and persistent storage. in this case postgres database is a stateful application because it requires a persistant network identity and persistent storage to store the data.</p>
+<p>let's create a statefulset for postgres database.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">PersistentVolume</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">postgres-pv</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">capacity:</span>
+    <span class="hljs-attr">storage:</span> <span class="hljs-string">1Gi</span>
+  <span class="hljs-attr">accessModes:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">ReadWriteOnce</span>
+  <span class="hljs-attr">persistentVolumeReclaimPolicy:</span> <span class="hljs-string">Retain</span>
+  <span class="hljs-attr">hostPath:</span>
+    <span class="hljs-attr">path:</span> <span class="hljs-string">"/data/postgres"</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">PersistentVolumeClaim</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">postgres-pvc</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">accessModes:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">ReadWriteOnce</span>
+  <span class="hljs-attr">resources:</span>
+    <span class="hljs-attr">requests:</span>
+      <span class="hljs-attr">storage:</span> <span class="hljs-string">1Gi</span>
+  <span class="hljs-attr">volumeName:</span> <span class="hljs-string">postgres-pv</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">StatefulSet</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">postgres</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">serviceName:</span> <span class="hljs-string">"postgres"</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">postgres</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">postgres</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">postgres</span>
+          <span class="hljs-attr">materials/image:</span> <span class="hljs-string">postgres:15-alpine</span>
+          <span class="hljs-attr">ports:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">5432</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">postgres</span>
+          <span class="hljs-attr">env:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">POSTGRES_USER</span>
+              <span class="hljs-attr">valueFrom:</span>
+                <span class="hljs-attr">secretKeyRef:</span>
+                  <span class="hljs-attr">name:</span> <span class="hljs-string">database-secrets</span>
+                  <span class="hljs-attr">key:</span> <span class="hljs-string">POSTGRES_USER</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">POSTGRES_PASSWORD</span>
+              <span class="hljs-attr">valueFrom:</span>
+                <span class="hljs-attr">secretKeyRef:</span>
+                  <span class="hljs-attr">name:</span> <span class="hljs-string">database-secrets</span>
+                  <span class="hljs-attr">key:</span> <span class="hljs-string">POSTGRES_PASSWORD</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">POSTGRES_DB</span>
+              <span class="hljs-attr">valueFrom:</span>
+                <span class="hljs-attr">secretKeyRef:</span>
+                  <span class="hljs-attr">name:</span> <span class="hljs-string">database-secrets</span>
+                  <span class="hljs-attr">key:</span> <span class="hljs-string">POSTGRES_DB</span>
+          <span class="hljs-attr">volumeMounts:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">postgres-storage</span>
+              <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/var/lib/postgresql/data</span>
+      <span class="hljs-attr">volumes:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">postgres-storage</span>
+          <span class="hljs-attr">persistentVolumeClaim:</span>
+            <span class="hljs-attr">claimName:</span> <span class="hljs-string">postgres-pvc</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Service</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">postgres</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">type:</span> <span class="hljs-string">ClusterIP</span>
+  <span class="hljs-attr">ports:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">port:</span> <span class="hljs-number">5432</span>
+      <span class="hljs-attr">targetPort:</span> <span class="hljs-number">5432</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">app:</span> <span class="hljs-string">postgres</span>
+</div></code></pre>
+<p>In the above manifest we have created a PersistentVolume, PersistentVolumeClaim, StatefulSet and Service for postgres database.
+The PersistentVolume is used to store the data for the postgres database, the PersistentVolumeClaim is used to claim the PersistentVolume, the StatefulSet is used to deploy the postgres database and the Service is used to expose the postgres database to the other services in the cluster. and we have also used secrets to store the database credentials.</p>
+<p>add following code to your previous <code>secret.yaml</code> file to create secrets for the database credentials.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Secret</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">database-secrets</span>
+<span class="hljs-attr">type:</span> <span class="hljs-string">Opaque</span>
+<span class="hljs-attr">stringData:</span>
+  <span class="hljs-attr">POSTGRES_USER:</span> <span class="hljs-string">"postgres"</span>
+  <span class="hljs-attr">POSTGRES_PASSWORD:</span> <span class="hljs-string">"0000"</span>
+  <span class="hljs-attr">POSTGRES_DB:</span> <span class="hljs-string">"postgres"</span>
+</div></code></pre>
+<p>NOw we can apply the above manifest to create the postgres database statefulset and service.</p>
+<pre class="hljs"><code><div>kubectl apply -f database.yaml
+kubectl apply -f secret.yaml
+</div></code></pre>
+<p>let's check if the database pods are running or not.</p>
+<pre class="hljs"><code><div>kubectl get pods -n default
+</div></code></pre>
+<p><img src="materials/image-17.png" alt="alt text"></p>
+<p>our database pod is running successfully.</p>
+<p><strong>Checking database connectivity from backend1 and backend2:</strong></p>
+<p>Since our backend1 and backend2 are dependent on the postgres database, we need to check if they can connect to the database successfully before appliyng the migration.</p>
+<pre class="hljs"><code><div> kubectl <span class="hljs-built_in">exec</span> -it deployment/backend1 -- nc postgres 5432 -vvv
+</div></code></pre>
+<p><img src="materials/image-18.png" alt="alt text"></p>
+<p>Let's see if the migrations are applied or not in the application.</p>
+<pre class="hljs"><code><div>kubectl <span class="hljs-built_in">exec</span> -it deployment/backend1 -- yarn migrate
+</div></code></pre>
+<p><img src="materials/image-19.png" alt="alt text">
+We can see that migrations are already applied and the database is ready to use.</p>
+<h2 id="checking-the-blog-application">Checking the blog application</h2>
+<p>Let's check if our application is working or not.
+in browser open <code>http://blog.local</code> and you should see the blog application running successfully.
+<img src="materials/image-13.png" alt="alt text">
+<img src="materials/image-20.png" alt="alt text">
+<img src="materials/image-21.png" alt="alt text">
+We can see that our blog application is running successfully and we can create users and blogs.</p>
+<h2 id="ssl-certification-for-ingress">SSL certification for Ingress</h2>
+<p>Why do we need SSL certification for ingress?
+SSL certification is used to secure the communication between the client and the server. It encrypts the data being transmitted over the network, ensuring that it cannot be intercepted or tampered with by malicious actors
+. In the context of Kubernetes ingress, SSL certification is used to secure the communication between the client and the ingress controller, which then routes the traffic to the appropriate services.</p>
+<h2 id="in-your-master-node-run-the-following-commands-to-install-cert-manager">In your master node run the following commands to install cert-manager:</h2>
+<pre class="hljs"><code><div>openssl req -x509 -nodes -days 365   -newkey rsa:2048   -keyout tls.key   -out tls.crt   -subj <span class="hljs-string">"/CN=blog.local/O=three-tier"</span>
+</div></code></pre>
+<ol start="2">
+<li>copy the generated <code>tls.crt</code> and <code>tls.key</code> files to your local machine.</li>
+</ol>
+<p>run</p>
+<pre class="hljs"><code><div>cat tls.crt | base64 -w 0
+</div></code></pre>
+<p>copy the value and paste it in the <code>tls.crt</code> field of the <code>secret.yaml</code> file.</p>
+<p>run</p>
+<pre class="hljs"><code><div>cat tls.key | base64 -w 0
+</div></code></pre>
+<p>copy the value and paste it in the <code>tls.key</code> field of the <code>secret.yaml</code> file.</p>
+<p>like following:</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Secret</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">my-tls</span>
+<span class="hljs-attr">type:</span> <span class="hljs-string">kubernetes.io/tls</span>
+<span class="hljs-attr">data:</span>
+  <span class="hljs-attr">tls.crt:</span> <span class="hljs-string">LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUROVE......</span> <span class="hljs-string">&gt;&lt;full</span> <span class="hljs-string">certificate</span> <span class="hljs-string">here&gt;</span> <span class="hljs-string">............</span>
+  <span class="hljs-attr">tls.key:</span> <span class="hljs-string">LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2QU</span> <span class="hljs-string">........</span> <span class="hljs-string">&lt;full</span> <span class="hljs-string">key</span> <span class="hljs-string">here&gt;</span> <span class="hljs-string">........</span>
+</div></code></pre>
+<p>We also need to update our ingress resource to use the TLS secret we created above.</p>
+<pre class="hljs"><code><div><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Ingress</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">multi-path-ingress</span>
+  <span class="hljs-attr">annotations:</span>
+    <span class="hljs-attr">nginx.ingress.kubernetes.io/ssl-redirect:</span> <span class="hljs-string">"true"</span>
+
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">tls:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">hosts:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">blog.local</span>
+</div></code></pre>
+<p>update the ingress resource with the above code and apply the changes.</p>
+<pre class="hljs"><code><div>kubectl apply -f ingress-resource.yaml
+kubectl apply -f secret.yaml
+</div></code></pre>
+<p><img src="materials/image-22.png" alt="alt text"></p>
+<p>After that we can check <code>https://blog.local</code> in the browser and we should see the blog application running with SSL certification.</p>
+<p><img src="materials/image-23.png" alt="alt text"></p>
+<p>we can see our request are handled with https in network tab of the browser.</p>
+<p><img src="materials/image-24.png" alt="alt text">
+<img src="image.png" alt="alt text">
+<img src="materials/image-25.png" alt="alt text"></p>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend2
+  template:
+    metadata:
+      labels:
+        app: backend2
+    spec:
+      containers:
+      - name: backend2
+        image: susilkafle/backend2:v4.0.0
+        ports:
+        - containerPort: 3001
+        envFrom:
+        - configMapRef:
+            name: backend2-env
+        env:
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: backend2-secrets
+              key: DB_PASSWORD
+        - name: CLERK_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: backend2-secrets
+              key: CLERK_SECRET_KEY
+        - name: CLERK_PUBLISHABLE_KEY
+          valueFrom:
+            secretKeyRef:
+              name: backend2-secrets
+              key: CLERK_PUBLISHABLE_KEY
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend2
+spec:
+  selector:
+    app: backend2
+  ports:
+  - protocol: TCP
+    port: 3001
+    targetPort: 3001

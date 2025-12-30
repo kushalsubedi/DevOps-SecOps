@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-about
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-about
+  template:
+    metadata:
+      labels:
+        app: nginx-about
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: about-content
+          mountPath: /usr/share/nginx/html
+      volumes:
+      - name: about-content
+        configMap:
+          name: about-index
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-about
+spec:
+  selector:
+    app: nginx-about
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+
