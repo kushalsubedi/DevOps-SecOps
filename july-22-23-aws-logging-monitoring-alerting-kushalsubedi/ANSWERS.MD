@@ -229,7 +229,7 @@ INFO_ICON = "💡"
 
 
 def lambda_handler(event, context):
-    webhook_url = "https://hooks.slack.com/services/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"
+    webhook_url = "YOUR_URL"
     http = urllib3.PoolManager()
 
     for record in event["Records"]:
